@@ -47,7 +47,7 @@ const assetsLoader = defineCollection({
     Latitude: z.string().optional(),
     Longitude: z.string().optional(),
     Date: z.string().optional(),
-    Coverage: z.string().optional(),
+    Coverage: z.array(z.string()).default([]),
     Type: z.string().optional(),
     Dimensions: z.string().optional(),
     Collection: z.string().optional(),

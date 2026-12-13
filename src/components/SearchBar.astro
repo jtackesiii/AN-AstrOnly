@@ -12,7 +12,7 @@ interface SearchAsset {
   Country: string[];
   Region: string;
   Subject: string[];
-  Coverage: string;
+  Coverage: string[];
   Language: string[];
   Slug: string;
   Image: ImageMetadata;
@@ -55,7 +55,7 @@ function getFacetValueList(field: string): Array<{ value: string; count: number 
   const counts = getFacetValues(field);
   return Array.from(counts.entries())
     .map(([value, count]) => ({ value, count }))
-    .sort((a, b) => b.count - a.count || a.value.localeCompare(b.value));
+    .sort((a, b) => a.value.localeCompare(b.value));
 }
 
 const allFacetValues = FACET_FIELDS.reduce((acc, { key }) => {
