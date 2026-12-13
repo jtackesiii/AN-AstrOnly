@@ -42,7 +42,7 @@ const assetsLoader = defineCollection({
     Rights: z.string().optional(),
     Subject: z.array(z.string()).default([]),
     Language: z.string().optional(),
-    Country: z.string(),
+    Country: z.array(z.string()).default([]),
     Region: z.string().optional(),
     Latitude: z.string().optional(),
     Longitude: z.string().optional(),

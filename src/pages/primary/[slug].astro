@@ -61,7 +61,7 @@ const image = loader ? await loader() : null;
               .map(([key, value]) => (
                 <tr>
                   <td data-label="Property">{key}</td>
-                  <td data-label="Value">{key === "Subject" && Array.isArray(value) ? value.join("; ") : String(value)}</td>
+                  <td data-label="Value">{(key === "Subject" || key === "Country") && Array.isArray(value) ? value.join("; ") : String(value)}</td>
                 </tr>
               ))}
           </tbody>
