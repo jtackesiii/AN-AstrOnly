@@ -40,7 +40,7 @@ const assetsLoader = defineCollection({
     Institution: z.string().optional(),
     Source: z.string().optional(),
     Rights: z.string().optional(),
-    Subject: z.string().optional(),
+    Subject: z.array(z.string()).default([]),
     Language: z.string().optional(),
     Country: z.string(),
     Region: z.string().optional(),

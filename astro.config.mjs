@@ -8,4 +8,11 @@ export default defineConfig({
   build: {
     inlineStylesheets: 'auto',
   },
+  vite: {
+    server: {
+      watch: {
+        ignored: ['**/assets/media/**', '**/data/**'],
+      },
+    },
+  },
 });
