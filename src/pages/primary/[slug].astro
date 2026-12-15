@@ -2,6 +2,8 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import NavBar from '../../components/NavBar.astro';
 
 export async function getStaticPaths() {
   const entries = await getCollection('assets');
@@ -13,7 +15,7 @@ export async function getStaticPaths() {
     }));
 }
 
-const { entry } = Astro.props as { entry: Awaited<ReturnType<typeof getCollection>>[number] };
+const { entry } = Astro.props as { entry: CollectionEntry<'assets'> };
 
 const data = entry.data;
 
@@ -32,7 +34,9 @@ const image = loader ? await loader() : null;
     <title>{data.Title} - Asset Detail</title>
   </head>
   <body>
+    <NavBar />
     <main class="asset-detail-page">
+
       <header class="asset-header">
         <h1>{data.Title}</h1>
         <p class="asset-id">ID: {data.id}</p>

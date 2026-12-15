@@ -1,4 +1,5 @@
 import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
 import { fileURLToPath } from 'node:url';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -58,4 +59,20 @@ const assetsLoader = defineCollection({
   }),
 });
 
-export const collections = { assets: assetsLoader };
+const secondaryCollection = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/secondary' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.string(),
+    type: z.string(),
+    contributor: z.string(),
+    institution: z.string(),
+    region: z.string(),
+    discipline: z.string(),
+    'course-level': z.union([z.string(), z.number()]).optional(),
+    tags: z.array(z.string()).default([]),
+    excerpt: z.string().optional(),
+  }),
+});
+
+export const collections = { assets: assetsLoader, secondary: secondaryCollection };

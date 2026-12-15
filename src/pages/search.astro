@@ -1,0 +1,39 @@
+---
+import NavBar from '../components/NavBar.astro';
+import SearchBar from '../components/SearchBar.astro';
+import { getUnifiedSearchAssets } from '../lib/search-assets';
+
+const query = Astro.url.searchParams.get('q') ?? '';
+const cards = await getUnifiedSearchAssets();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Search results - Asset Gallery</title>
+  </head>
+  <body>
+    <NavBar />
+    <main class="container">
+      <h1>Search results</h1>
+
+      <SearchBar assets={cards} initialQuery={query} />
+    </main>
+  </body>
+</html>
+
+<style>
+  .container {
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: 2rem 1rem 4rem;
+  }
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+</style>

@@ -1,0 +1,89 @@
+---
+import { getCollection } from 'astro:content';
+import NavBar from '../../components/NavBar.astro';
+import SearchBar from '../../components/SearchBar.astro';
+import placeholderImage from '../../assets/secondary-placeholder.svg';
+
+const entries = await getCollection('secondary').catch((error) => {
+  console.error('Failed to load secondary resources:', error);
+  return [];
+});
+
+const sorted = [...entries].sort(
+  (a, b) =>
+    b.data.date.localeCompare(a.data.date) || a.data.title.localeCompare(b.data.title),
+);
+
+const cards = sorted.map((entry) => ({
+  id: entry.id,
+  Title: entry.data.title,
+  Description: entry.data.excerpt ?? '',
+  Creator: '',
+  Contributor: entry.data.contributor,
+  Institution: entry.data.institution,
+  Country: [] as string[],
+  Region: entry.data.region,
+  Subject: [entry.data.discipline, ...entry.data.tags],
+  Coverage: [
+    entry.data.type,
+    ...(entry.data['course-level'] != null
+      ? [`Level ${entry.data['course-level']}`]
+      : []),
+  ],
+  Language: [] as string[],
+  Date: entry.data.date,
+  Slug: entry.id,
+  Image: placeholderImage,
+}));
+
+const facetFields = [
+  { key: 'Region', label: 'Region' },
+  { key: 'Subject', label: 'Subject' },
+  { key: 'Coverage', label: 'Type' },
+  { key: 'Contributor', label: 'Contributor' },
+  { key: 'Institution', label: 'Institution' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Secondary Resources</title>
+  </head>
+  <body>
+    <NavBar />
+    <main class="container">
+      <h1>Secondary Resources</h1>
+      <p class="intro">Browse lesson plans, syllabi, and other teaching materials.</p>
+
+      <SearchBar
+        assets={cards}
+        basePath="/secondary"
+        itemNoun="resource"
+        searchPlaceholder="Search resources by title, description, contributor..."
+        facetFields={facetFields}
+      />
+    </main>
+  </body>
+</html>
+
+<style>
+  .container {
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: 2rem 1rem 4rem;
+  }
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .intro {
+    color: #4b5563;
+    margin-bottom: 1rem;
+  }
+</style>

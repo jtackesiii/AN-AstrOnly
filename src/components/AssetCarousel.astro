@@ -1,0 +1,275 @@
+---
+import AssetCard from './AssetCard.astro';
+import type { SearchAsset } from '../lib/search-assets';
+
+interface Props {
+  title: string;
+  assets: SearchAsset[];
+  id?: string;
+}
+
+const { title, assets, id } = Astro.props as Props;
+const slugifiedTitle = title
+  .toLowerCase()
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-|-$/g, '');
+const baseId = id ?? slugifiedTitle;
+const headingId = `${baseId}-heading`;
+const trackId = `${baseId}-track`;
+---
+
+{
+  assets.length > 0 && (
+    <section
+      class="asset-carousel"
+      aria-labelledby={headingId}
+      data-asset-carousel
+    >
+      <div class="carousel-header">
+        <h2 class="carousel-title" id={headingId}>
+          {title}
+        </h2>
+        <div class="carousel-controls" data-carousel-controls>
+          <button
+            type="button"
+            class="carousel-btn"
+            data-carousel-prev
+            aria-label={`Scroll ${title} backwards`}
+            aria-controls={trackId}
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="carousel-btn"
+            data-carousel-next
+            aria-label={`Scroll ${title} forwards`}
+            aria-controls={trackId}
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <ul
+        class="carousel-track"
+        id={trackId}
+        role="list"
+        tabindex="0"
+        aria-label={`${title} assets, scrollable`}
+      >
+        {assets.map((asset) => (
+          <li class="carousel-item">
+            <AssetCard
+              id={asset.id}
+              title={asset.Title}
+              image={asset.Image}
+              slug={asset.Slug}
+              href={asset.href}
+              badge={
+                asset.collection
+                  ? asset.collection === 'primary'
+                    ? 'Primary'
+                    : 'Secondary'
+                  : undefined
+              }
+            />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+<script is:inline>
+  document.querySelectorAll('[data-asset-carousel]').forEach((root) => {
+    if (root.dataset.carouselInitialized) return;
+    root.dataset.carouselInitialized = 'true';
+
+    const track = root.querySelector('.carousel-track');
+    const controls = root.querySelector('[data-carousel-controls]');
+    const prevBtn = root.querySelector('[data-carousel-prev]');
+    const nextBtn = root.querySelector('[data-carousel-next]');
+    if (!track || !controls || !prevBtn || !nextBtn) return;
+
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+    let rafId = null;
+
+    function updateControls() {
+      rafId = null;
+      const overflow = track.scrollWidth > track.clientWidth + 4;
+      controls.hidden = !overflow;
+      if (!overflow) return;
+      prevBtn.disabled = track.scrollLeft <= 4;
+      nextBtn.disabled =
+        track.scrollLeft >= track.scrollWidth - track.clientWidth - 4;
+    }
+
+    function scheduleUpdate() {
+      if (rafId !== null) return;
+      rafId = requestAnimationFrame(updateControls);
+    }
+
+    function scrollByPage(direction) {
+      track.scrollBy({
+        left: direction * track.clientWidth * 0.9,
+        behavior: reduceMotion ? 'auto' : 'smooth',
+      });
+    }
+
+    prevBtn.addEventListener('click', () => scrollByPage(-1));
+    nextBtn.addEventListener('click', () => scrollByPage(1));
+    track.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+
+    updateControls();
+  });
+</script>
+
+<style>
+  .asset-carousel {
+    width: 100%;
+    max-width: 75rem;
+    margin-inline: auto;
+    color: #111827;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  .carousel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .carousel-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-align: left;
+  }
+
+  .carousel-controls {
+    display: flex;
+    flex-shrink: 0;
+    gap: 0.5rem;
+    margin-left: auto;
+  }
+
+  .carousel-controls[hidden] {
+    display: none;
+  }
+
+  .carousel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    color: #374151;
+    background: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease,
+      background-color 0.15s ease;
+  }
+
+  .carousel-btn:hover:not(:disabled) {
+    border-color: #3b82f6;
+    color: #1d4ed8;
+  }
+
+  .carousel-btn:focus-visible {
+    outline: 2px solid #1d4ed8;
+    outline-offset: 2px;
+  }
+
+  .carousel-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .carousel-track {
+    display: flex;
+    gap: 1rem;
+    margin: 0;
+    padding: 0.25rem;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0.25rem;
+    scrollbar-width: thin;
+    scrollbar-color: #d1d5db transparent;
+  }
+
+  .carousel-track:focus-visible {
+    outline: 2px solid #1d4ed8;
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+  }
+
+  .carousel-item {
+    display: flex;
+    flex: 0 0 min(75vw, 280px);
+    scroll-snap-align: start;
+  }
+
+  .carousel-item :global(.asset-card) {
+    flex: 1;
+    width: 100%;
+  }
+
+  @media (min-width: 640px) {
+    .carousel-item {
+      flex-basis: 280px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .carousel-item {
+      flex-basis: 300px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .carousel-track {
+      scroll-behavior: auto;
+    }
+
+    .carousel-btn {
+      transition: none;
+    }
+  }
+</style>
