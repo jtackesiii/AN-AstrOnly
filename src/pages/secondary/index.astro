@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import NavBar from '../../components/NavBar.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
 import SearchBar from '../../components/SearchBar.astro';
 import placeholderImage from '../../assets/secondary-placeholder.svg';
 
@@ -45,15 +45,7 @@ const facetFields = [
 ];
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Secondary Resources</title>
-  </head>
-  <body>
-    <NavBar />
+<BaseLayout title="Secondary Resources">
     <main class="container">
       <h1>Secondary Resources</h1>
       <p class="intro">Browse lesson plans, syllabi, and other teaching materials.</p>
@@ -66,14 +58,13 @@ const facetFields = [
         facetFields={facetFields}
       />
     </main>
-  </body>
-</html>
+</BaseLayout>
 
 <style>
   .container {
-    max-width: 1200px;
-    margin-inline: auto;
-    padding: 2rem 1rem 4rem;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 2rem clamp(1rem, 3vw, 3rem) 4rem;
   }
 
   h1 {

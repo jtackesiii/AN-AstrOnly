@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
-import NavBar from '../../components/NavBar.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export async function getStaticPaths() {
   const entries = await getCollection('secondary');
@@ -39,15 +39,7 @@ const metaItems = [
 ];
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{data.title} - Secondary</title>
-  </head>
-  <body>
-    <NavBar />
+<BaseLayout title={`${data.title} - Secondary`}>
     <main class="secondary-detail-page">
 
       <header class="secondary-header">
@@ -108,8 +100,7 @@ const metaItems = [
         }
       </div>
     </main>
-  </body>
-</html>
+</BaseLayout>
 
 <style>
   .secondary-detail-page,

@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import type { ImageMetadata } from 'astro';
-import NavBar from '../../components/NavBar.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
 import SearchBar from '../../components/SearchBar.astro';
 import { parsePrimaryDate } from '../../lib/search-assets';
 
@@ -46,29 +46,20 @@ const cards = (
 ).filter((entry): entry is NonNullable<typeof entry> => entry !== null);
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Primary Assets</title>
-  </head>
-  <body>
-    <NavBar />
+<BaseLayout title="Primary Assets">
     <main class="container">
       <h1>Primary Assets</h1>
       <p class="intro">Browse assets in the primary collection.</p>
 
       <SearchBar assets={cards} />
     </main>
-  </body>
-</html>
+</BaseLayout>
 
 <style>
   .container {
-    max-width: 1200px;
-    margin-inline: auto;
-    padding: 2rem 1rem 4rem;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 2rem clamp(1rem, 3vw, 3rem) 4rem;
   }
 
   h1 {
