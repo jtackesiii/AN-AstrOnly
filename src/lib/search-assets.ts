@@ -6,7 +6,7 @@ export interface SearchAsset {
   id: string;
   Title: string;
   Description: string;
-  Creator: string;
+  Creator: string[];
   Contributor: string;
   Institution: string;
   Country: string[];
@@ -121,7 +121,7 @@ async function getPrimaryAssetMetadata(): Promise<PrimaryDraft[]> {
         id: entry.data.id,
         Title: entry.data.Title,
         Description: entry.data.description ?? '',
-        Creator: entry.data.Creator ?? '',
+        Creator: entry.data.Creator ?? [],
         Contributor: entry.data.Contributor ?? '',
         Institution: entry.data.Institution ?? '',
         Country: entry.data.Country ?? [],
@@ -153,7 +153,7 @@ async function getSecondaryAssetMetadata(): Promise<AssetMetadata[]> {
     id: entry.id,
     Title: entry.data.title,
     Description: entry.data.excerpt ?? '',
-    Creator: '',
+    Creator: [] as string[],
     Contributor: entry.data.contributor,
     Institution: entry.data.institution,
     Country: [] as string[],

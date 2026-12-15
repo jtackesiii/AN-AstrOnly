@@ -18,7 +18,7 @@ const cards = sorted.map((entry) => ({
   id: entry.id,
   Title: entry.data.title,
   Description: entry.data.excerpt ?? '',
-  Creator: '',
+  Creator: [] as string[],
   Contributor: entry.data.contributor,
   Institution: entry.data.institution,
   Country: [] as string[],

@@ -36,7 +36,7 @@ const assetsLoader = defineCollection({
   },
   schema: z.object({
     Title: z.string(),
-    Creator: z.string().optional(),
+    Creator: z.array(z.string()).default([]),
     Contributor: z.string().optional(),
     Institution: z.string().optional(),
     Source: z.string().optional(),

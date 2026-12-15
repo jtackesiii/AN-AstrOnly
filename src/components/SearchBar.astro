@@ -45,7 +45,7 @@ function getSearchableText(asset: SearchAsset): string {
   return [
     asset.Title,
     asset.Description,
-    asset.Creator,
+    joinValues(asset.Creator),
     asset.Contributor,
     asset.Institution,
     joinValues(asset.Country),
@@ -274,7 +274,7 @@ const initialAssetsJson = JSON.stringify(assets.map((a) => ({
   const searchableText = assetsData.map((asset) => [
     asset.Title,
     asset.Description,
-    asset.Creator,
+    Array.isArray(asset.Creator) ? asset.Creator.join(' ') : (asset.Creator ?? ''),
     asset.Contributor,
     asset.Institution,
     Array.isArray(asset.Country) ? asset.Country.join(' ') : (asset.Country ?? ''),
