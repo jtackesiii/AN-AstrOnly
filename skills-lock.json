@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "astro-expert": {
+      "commit": "64b580eab27ba37673f042ecc12ac53413cd9dd5",
+      "computedHash": "2012dee456be93a3505571c7143f040f4fe8e8fa9e3d796ec67180a8d0434364",
+      "skillPath": ".claude/skills/astro-expert/SKILL.md",
+      "source": "oimiragieo/agent-studio",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
