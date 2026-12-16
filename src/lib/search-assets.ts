@@ -7,8 +7,8 @@ export interface SearchAsset {
   Title: string;
   Description: string;
   Creator: string[];
-  Contributor: string;
-  Institution: string;
+  Contributor: string[];
+  Institution: string[];
   Country: string[];
   Region: string;
   Subject: string[];
@@ -122,8 +122,8 @@ async function getPrimaryAssetMetadata(): Promise<PrimaryDraft[]> {
         Title: entry.data.Title,
         Description: entry.data.description ?? '',
         Creator: entry.data.Creator ?? [],
-        Contributor: entry.data.Contributor ?? '',
-        Institution: entry.data.Institution ?? '',
+        Contributor: entry.data.Contributor ?? [],
+        Institution: entry.data.Institution ?? [],
         Country: entry.data.Country ?? [],
         Region: entry.data.Region ?? '',
         Subject: entry.data.Subject ?? [],

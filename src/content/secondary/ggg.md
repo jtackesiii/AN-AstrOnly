@@ -2,8 +2,8 @@
 title: Gurus, Godmen, Godwomen
 date: "2026-01-01"
 type: syllabus
-contributor: Nick Tackes
-institution: Louisiana State University
+contributor: [Nick Tackes]
+institution: [Louisiana State University]
 region: South Asia
 discipline: Religious Studies
 course-level: 4000

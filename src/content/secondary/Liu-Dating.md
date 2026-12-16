@@ -2,8 +2,8 @@
 title: "Dating Profile Assignments"
 date: "2026-01-01"
 type: lesson plan
-contributor: Qiong Liu
-institution: Virginia Military Institute
+contributor: [Qiong Liu]
+institution: [Virginia Military Institute]
 region: East Asia
 discipline: History
 tags: []

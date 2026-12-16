@@ -51,29 +51,38 @@ const bump = (name, id) => {
   if (c.ids.length < 3) c.ids.push(id);
 };
 
+// Contributor/Institution are string[]: read item-wise (scalar strings are
+// wrapped so the script stays idempotent on pre-array-migration data too).
+// The allowlist move only applies when Contributor is exactly [college], as
+// the original scalar script assumed.
+function toArray(value) {
+  if (Array.isArray(value)) return value.filter((item) => typeof item === 'string').map((item) => item.trim()).filter(Boolean);
+  return typeof value === 'string' && value.trim() !== '' ? [value.trim()] : [];
+}
+
 const transformed = data.map((entry, i) => {
   const id = entry.id ?? `(index ${i})`;
-  const contributor = typeof entry.Contributor === 'string' ? entry.Contributor : '';
-  const institution = typeof entry.Institution === 'string' ? entry.Institution : '';
-  const c = contributor.trim();
-  const inst = institution.trim();
+  const contributors = toArray(entry.Contributor);
+  const institutions = toArray(entry.Institution);
+  const c = contributors.length === 1 ? contributors[0] : '';
+  const inst = institutions.length === 1 ? institutions[0] : '';
 
   const next = { ...entry };
-  if (COLLEGES.has(c) && (inst === '' || inst === c)) {
-    if (inst === '') blankMoved++;
+  if (COLLEGES.has(c) && (institutions.length === 0 || inst === c)) {
+    if (institutions.length === 0) blankMoved++;
     else exactCleared++;
     changed++;
     bump(c, id);
-    next.Institution = c;
-    next.Contributor = '';
+    next.Institution = [c];
+    next.Contributor = [];
   }
 
   // Assertions: no cleared Contributor outside the allowlist, and no
   // Institution overwritten with a different non-empty value.
-  if (next.Contributor !== entry.Contributor && !COLLEGES.has(c)) {
+  if (JSON.stringify(next.Contributor ?? []) !== JSON.stringify(toArray(entry.Contributor)) && !COLLEGES.has(c)) {
     errors.push(`id ${id}: cleared non-allowlisted Contributor ${JSON.stringify(entry.Contributor)}`);
   }
-  if (inst !== '' && inst !== c && next.Institution !== entry.Institution) {
+  if (institutions.length > 0 && inst !== c && JSON.stringify(next.Institution ?? []) !== JSON.stringify(toArray(entry.Institution))) {
     errors.push(`id ${id}: overwrote Institution ${JSON.stringify(entry.Institution)} with ${JSON.stringify(next.Institution)}`);
   }
 
@@ -85,11 +94,13 @@ const transformed = data.map((entry, i) => {
   }
 
   // Assertions: no allowlisted Contributor remains with blank/matching Institution.
-  const nc = typeof next.Contributor === 'string' ? next.Contributor.trim() : '';
-  const ni = typeof next.Institution === 'string' ? next.Institution.trim() : '';
-  if (COLLEGES.has(nc) && (ni === '' || ni === nc)) {
-    errors.push(`id ${id}: allowlisted Contributor ${JSON.stringify(nc)} remains after transform`);
-  }
+  const nextContributors = toArray(next.Contributor);
+  const nextInstitutions = toArray(next.Institution);
+  nextContributors.forEach((nc) => {
+    if (COLLEGES.has(nc) && (nextInstitutions.length === 0 || (nextInstitutions.length === 1 && nextInstitutions[0] === nc))) {
+      errors.push(`id ${id}: allowlisted Contributor ${JSON.stringify(nc)} remains after transform`);
+    }
+  });
 
   return next;
 });

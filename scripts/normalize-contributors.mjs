@@ -74,13 +74,25 @@ function generic(value) {
   return v;
 }
 
-function normalize(value) {
+function normalizeItem(value) {
   const raw = typeof value === 'string' ? value : '';
   if (MAP.has(raw)) return MAP.get(raw);
   for (const [pattern, canonical] of RULES) {
     if (pattern.test(raw)) return canonical;
   }
   return generic(raw);
+}
+
+// Contributor is string[]: normalize item-wise ('' results dropped, e.g.
+// 'Salem, Oregon' -> []). Scalar strings are wrapped so the script stays
+// idempotent whether re-run on pre- or post-array-migration data.
+function toArray(value) {
+  if (Array.isArray(value)) return value.filter((item) => typeof item === 'string');
+  return typeof value === 'string' && value !== '' ? [value] : [];
+}
+
+function normalize(value) {
+  return toArray(value).map(normalizeItem).filter((item) => item !== '');
 }
 
 const normalized = data.map((entry) => normalize(entry.Contributor));
@@ -95,12 +107,14 @@ let changed = 0;
 normalized.forEach((term, i) => {
   const entry = data[i];
   const id = entry.id ?? `(index ${i})`;
-  const original = typeof entry.Contributor === 'string' ? entry.Contributor : '';
+  const original = toArray(entry.Contributor);
 
-  bump(beforeTerms, original);
-  bump(afterTerms, term);
+  if (original.length === 0) bump(beforeTerms, '');
+  original.forEach((item) => bump(beforeTerms, item));
+  if (term.length === 0) bump(afterTerms, '');
+  term.forEach((item) => bump(afterTerms, item));
 
-  if (term !== original) {
+  if (JSON.stringify(term) !== JSON.stringify(original)) {
     changed++;
     const key = JSON.stringify(original);
     if (!changes.has(key)) changes.set(key, { from: original, to: term, count: 0, ids: [] });
@@ -109,12 +123,14 @@ normalized.forEach((term, i) => {
     if (change.ids.length < 3) change.ids.push(id);
   }
 
-  if (typeof term !== 'string' || term !== term.trim()) errors.push(`id ${id}: untrimmed term ${JSON.stringify(term)}`);
-  if (/  /.test(term)) errors.push(`id ${id}: double space in "${term}"`);
-  if (/\?\?\?/.test(term)) errors.push(`id ${id}: garbled encoding remains in "${term}"`);
-  if (/,\s*\d{4}\s*-?\s*$/.test(term)) errors.push(`id ${id}: birth year remains in "${term}"`);
-  if (/[A-Za-z]{2,}\.$/.test(term)) errors.push(`id ${id}: trailing period remains in "${term}"`);
-  if (/Pavillion/.test(term)) errors.push(`id ${id}: misspelling remains in "${term}"`);
+  term.forEach((item) => {
+    if (typeof item !== 'string' || item !== item.trim()) errors.push(`id ${id}: untrimmed term ${JSON.stringify(item)}`);
+    if (/  /.test(item)) errors.push(`id ${id}: double space in "${item}"`);
+    if (/\?\?\?/.test(item)) errors.push(`id ${id}: garbled encoding remains in "${item}"`);
+    if (/,\s*\d{4}\s*-?\s*$/.test(item)) errors.push(`id ${id}: birth year remains in "${item}"`);
+    if (/[A-Za-z]{2,}\.$/.test(item)) errors.push(`id ${id}: trailing period remains in "${item}"`);
+    if (/Pavillion/.test(item)) errors.push(`id ${id}: misspelling remains in "${item}"`);
+  });
 
   const { Contributor: _orig, ...restOriginal } = entry;
   const { Contributor: _next, ...restNormalized } = { ...entry, Contributor: term };
@@ -123,7 +139,7 @@ normalized.forEach((term, i) => {
   }
 });
 
-const sortedChanges = [...changes.values()].sort((a, b) => b.count - a.count || a.from.localeCompare(b.from));
+const sortedChanges = [...changes.values()].sort((a, b) => b.count - a.count || JSON.stringify(a.from).localeCompare(JSON.stringify(b.from)));
 const sortedAfter = [...afterTerms.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 
 console.log(`Mode: ${write ? 'WRITE' : 'DRY-RUN (pass --write to apply)'}`);

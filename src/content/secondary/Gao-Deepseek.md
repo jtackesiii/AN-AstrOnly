@@ -2,8 +2,8 @@
 title: Editing Composition with AI
 date: "2026-01-01"
 type: lesson plan
-contributor: Binnan Gao
-institution: Elon University
+contributor: [Binnan Gao]
+institution: [Elon University]
 region: East Asia
 discipline: Language
 tags: [AI, pedagogy, composition]
