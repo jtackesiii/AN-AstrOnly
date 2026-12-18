@@ -5,26 +5,41 @@ import type { ImageMetadata } from 'astro';
 interface Props {
   id: string;
   title: string;
-  image: ImageMetadata;
+  /** Original filename array from the source data. When present, the first
+   *  entry is resolved and rendered; otherwise `image` is used as fallback. */
+  filename?: string[];
+  /** Fallback image (e.g., secondary placeholder) when no filename is given. */
+  image?: ImageMetadata;
   slug: string;
   basePath?: string;
   href?: string;
   badge?: string;
 }
 
-const { title, image, slug, basePath = '/primary', href, badge } = Astro.props as Props;
+const { title, filename, image: fallbackImage, slug, basePath = '/primary', href, badge } = Astro.props as Props;
 const altText = title || 'Asset image';
+// Resolve the first filename image; fall back to the provided image when unavailable
+const imageLoaders = import.meta.glob<ImageMetadata>('../../assets/media/*.{jpg,jpeg,png,gif,webp}', { import: 'default' });
+const firstFilename = filename?.[0];
+const imageLoader = firstFilename ? imageLoaders[`../../assets/media/${firstFilename}`] : null;
+const image = imageLoader ? await imageLoader() : fallbackImage ?? null;
 const cardHref = href ?? `${basePath}/${slug}`;
 ---
 
 <a class="asset-card" href={cardHref}>
   <div class="card-image">
-    <Image
-      src={image}
-      alt={altText}
-      loading="lazy"
-      class="asset-fullimage"
-    />
+    {image ? (
+      <Image
+        src={image}
+        alt={altText}
+        loading="lazy"
+        class="asset-fullimage"
+      />
+    ) : (
+      <div class="image-placeholder">
+        <p>Image not available</p>
+      </div>
+    )}
     {badge && <span class="collection-badge">{badge}</span>}
   </div>
   <header class="card-header">

@@ -20,6 +20,8 @@ export interface SearchAsset {
   Image: ImageMetadata;
   collection?: 'primary' | 'secondary';
   href?: string;
+  /** Original filename array from the source data (primary assets only). */
+  filename?: string[];
 }
 
 /** Asset metadata without a resolved image — filters run against this first. */
@@ -104,7 +106,7 @@ export function getCurrentYearDateRange(now: Date = new Date()): {
   return { start: `${year}-01-01`, end: `${year}-${month}-${day}` };
 }
 
-type PrimaryDraft = AssetMetadata & { filename: string };
+type PrimaryDraft = AssetMetadata & { filename: string[] };
 type AssetDraft = PrimaryDraft | AssetMetadata;
 
 async function getPrimaryAssetMetadata(): Promise<PrimaryDraft[]> {
@@ -133,7 +135,7 @@ async function getPrimaryAssetMetadata(): Promise<PrimaryDraft[]> {
         Slug: slug,
         collection: 'primary' as const,
         href: `/primary/${slug}`,
-        filename: entry.data.filename![0],
+        filename: entry.data.filename ?? [],
       };
     });
 }
@@ -176,12 +178,12 @@ async function getSecondaryAssetMetadata(): Promise<AssetMetadata[]> {
 /** Resolve images only for the drafts that survived filtering. */
 async function resolveImages(drafts: readonly AssetDraft[]): Promise<SearchAsset[]> {
   const resolved = await Promise.all(
-    drafts.map(async (draft) => {
+    drafts.map(async (draft): Promise<SearchAsset | null> => {
       if (draft.collection === 'primary') {
         const { filename, ...meta } = draft as PrimaryDraft;
-        const loader = imageLoaders[`../../assets/media/${filename}`];
+        const loader = imageLoaders[`../../assets/media/${filename[0]}`];
         if (!loader) return null;
-        return { ...meta, Image: await loader() };
+        return { ...meta, Image: await loader(), filename };
       }
       return { ...(draft as AssetMetadata), Image: placeholderImage };
     }),

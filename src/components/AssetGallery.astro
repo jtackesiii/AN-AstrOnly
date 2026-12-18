@@ -1,0 +1,93 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  images: ImageMetadata[];
+  title: string;
+}
+
+const { images, title } = Astro.props as Props;
+---
+
+<section class="asset-gallery">
+  {images.length > 0 ? (
+    <div class="gallery-container">
+      {images.map((image, index) => (
+        <div class="gallery-item" data-index={index}>
+          <Image
+            src={image}
+            alt={`${title}${images.length > 1 ? `, image ${index + 1}` : ''}`}
+            loading="lazy"
+            class="gallery-image"
+          />
+        </div>
+      ))}
+    </div>
+  ) : (
+    <div class="image-placeholder">
+      <p>No images available</p>
+    </div>
+  )}
+</section>
+
+<style>
+  .asset-gallery {
+    margin: 3rem 0;
+  }
+
+  .gallery-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .gallery-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+
+  .gallery-image:hover {
+    transform: scale(1.02);
+  }
+
+  @media (min-width: 640px) {
+    .gallery-container {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .gallery-container {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .image-placeholder {
+    margin: 3rem 0;
+    padding: 2rem;
+    background: #f9fafb;
+    border-radius: 0.5rem;
+    color: #6b7280;
+    text-align: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gallery-image {
+      transition: none;
+    }
+
+    .gallery-image:hover {
+      transform: none;
+    }
+  }
+</style>
