@@ -16,19 +16,16 @@ export async function getStaticPaths() {
     }));
 }
 
+import { resolveImage } from '../../lib/image-loaders';
+
 const { entry } = Astro.props as { entry: CollectionEntry<'assets'> };
 
 const data = entry.data;
 
 const filenames = data.filename || [];
 
-const imageLoaders = import.meta.glob<ImageMetadata>('../../../assets/media/*.{jpg,jpeg,png,gif,webp}', { import: 'default' });
-
 const images = await Promise.all(
-  filenames.map((filename) => {
-    const loader = imageLoaders[`../../../assets/media/${filename}`];
-    return loader ? loader() : null;
-  })
+  filenames.map((filename) => resolveImage(filename))
 );
 
 const validImages = images.filter((img): img is ImageMetadata => img !== null);

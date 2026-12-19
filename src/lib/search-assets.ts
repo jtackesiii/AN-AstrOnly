@@ -1,6 +1,7 @@
 import { getCollection } from 'astro:content';
 import type { ImageMetadata } from 'astro';
 import placeholderImage from '../assets/secondary-placeholder.svg';
+import { resolveImage } from './image-loaders';
 
 export interface SearchAsset {
   id: string;
@@ -26,11 +27,6 @@ export interface SearchAsset {
 
 /** Asset metadata without a resolved image — filters run against this first. */
 export type AssetMetadata = Omit<SearchAsset, 'Image'>;
-
-const imageLoaders = import.meta.glob<ImageMetadata>(
-  '../../assets/media/*.{jpg,jpeg,png,gif,webp}',
-  { import: 'default' },
-);
 
 /** Strictly parse a DD/MM/YYYY primary-asset date into ISO YYYY-MM-DD. */
 export function parsePrimaryDate(raw: string | undefined): string {
@@ -181,9 +177,9 @@ async function resolveImages(drafts: readonly AssetDraft[]): Promise<SearchAsset
     drafts.map(async (draft): Promise<SearchAsset | null> => {
       if (draft.collection === 'primary') {
         const { filename, ...meta } = draft as PrimaryDraft;
-        const loader = imageLoaders[`../../assets/media/${filename[0]}`];
-        if (!loader) return null;
-        return { ...meta, Image: await loader(), filename };
+        const image = await resolveImage(filename[0]);
+        if (!image) return null;
+        return { ...meta, Image: image, filename };
       }
       return { ...(draft as AssetMetadata), Image: placeholderImage };
     }),

@@ -16,13 +16,12 @@ interface Props {
   badge?: string;
 }
 
+import { resolveImage } from '../lib/image-loaders';
+
 const { title, filename, image: fallbackImage, slug, basePath = '/primary', href, badge } = Astro.props as Props;
 const altText = title || 'Asset image';
-// Resolve the first filename image; fall back to the provided image when unavailable
-const imageLoaders = import.meta.glob<ImageMetadata>('../../assets/media/*.{jpg,jpeg,png,gif,webp}', { import: 'default' });
 const firstFilename = filename?.[0];
-const imageLoader = firstFilename ? imageLoaders[`../../assets/media/${firstFilename}`] : null;
-const image = imageLoader ? await imageLoader() : fallbackImage ?? null;
+const image = firstFilename ? await resolveImage(firstFilename) : fallbackImage ?? null;
 const cardHref = href ?? `${basePath}/${slug}`;
 ---
 
