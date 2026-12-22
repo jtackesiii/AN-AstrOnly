@@ -1,4 +1,7 @@
 ---
+import heroLogo from '../../assets/brand/hero-logo.png';
+import { Image } from 'astro:assets';
+
 interface NavLink {
   label: string;
   href: string;
@@ -26,17 +29,37 @@ function ariaCurrentFor(href: string): 'page' | 'true' | undefined {
   <nav class="site-nav-inner" aria-label="Main">
     <ul class="site-nav-list">
       {
-        links.map((link) => (
-          <li>
-            <a
-              class="site-nav-link"
-              href={link.href}
-              aria-current={ariaCurrentFor(link.href)}
-            >
-              {link.label}
-            </a>
-          </li>
-        ))
+        links.map((link) => {
+          if (link.label === 'Home') {
+            return (
+              <li>
+                <a
+                  class="site-nav-link"
+                  href={link.href}
+                  aria-current={ariaCurrentFor(link.href)}
+                >
+                  <Image
+                    src={heroLogo}
+                    class="site-nav-logo"
+                    alt="AN-AstrOnly"
+                    loading="lazy"
+                  />
+                </a>
+              </li>
+            );
+          }
+          return (
+            <li>
+              <a
+                class="site-nav-link"
+                href={link.href}
+                aria-current={ariaCurrentFor(link.href)}
+              >
+                {link.label}
+              </a>
+            </li>
+          );
+        })
       }
     </ul>
   </nav>
@@ -74,6 +97,15 @@ function ariaCurrentFor(href: string): 'page' | 'true' | undefined {
     padding: 0;
   }
 
+  .site-nav-logo {
+    display: block;
+    margin: 0 auto;
+    max-height: 4rem;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
   .site-nav-link {
     display: inline-flex;
     align-items: center;
@@ -98,13 +130,13 @@ function ariaCurrentFor(href: string): 'page' | 'true' | undefined {
     outline-offset: 2px;
   }
 
-  .site-nav-link[aria-current] {
-    background: var(--color-bg);
+  li:not(:first-child) > .site-nav-link[aria-current] {
+    /*background: var(--color-bg);*/
+    border: 2px solid var(--color-secondary);
     color: var(--color-primary);
   }
 
   .site-nav-link[aria-current]:hover {
-    background: var(--color-secondary);
     color: var(--color-primary);
   }
 
