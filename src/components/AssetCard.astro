@@ -33,6 +33,8 @@ const cardHref = href ?? `${basePath}/${slug}`;
         alt={altText}
         loading="lazy"
         class="asset-fullimage"
+        widths={[360, 720]}
+        sizes="(max-width: 480px) 100vw; (max-width: 768px) 50vw; 360px"
       />
     ) : (
       <div class="image-placeholder">

@@ -20,6 +20,8 @@ const { images, title } = Astro.props as Props;
             alt={`${title}${images.length > 1 ? `, image ${index + 1}` : ''}`}
             loading="lazy"
             class="gallery-image"
+            widths={[480, 960]}
+            sizes="(max-width: 480px) 100vw; (max-width: 768px) 50vw; (max-width: 1024px) 33vw; 480px"
           />
         </div>
       ))}

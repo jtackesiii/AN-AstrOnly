@@ -46,6 +46,8 @@ const validImages = images.filter((img): img is ImageMetadata => img !== null);
             alt={`${data.Title}`}
             loading="lazy"
             class="asset-fullimage"
+            widths={[800, 1200, 1600]}
+            sizes="(max-width: 768px) 100vw; 800px"
           />
         </section>
       ) : validImages.length > 1 ? (

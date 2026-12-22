@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import type { SearchAsset } from '../lib/search-assets';
 
 interface FacetField {
@@ -91,26 +91,47 @@ const allFacetValues = facetFields.reduce((acc, { key }) => {
   return acc;
 }, {} as Record<string, Array<{ value: string; count: number }>>);
 
-const initialAssetsJson = JSON.stringify(assets.map((a) => ({
-  id: a.id,
-  Title: a.Title,
-  Description: a.Description,
-  Creator: a.Creator,
-  Contributor: a.Contributor,
-  Institution: a.Institution,
-  Country: a.Country,
-  Region: a.Region,
-  Subject: a.Subject,
-  Coverage: a.Coverage,
-  Language: a.Language,
-  Slug: a.Slug,
-  collection: a.collection ?? null,
-  href: a.href ?? null,
-  imageSrc: a.Image.src,
-  imageWidth: a.Image.width,
-  imageHeight: a.Image.height,
-  imageFormat: a.Image.format,
-})));
+const assetsJsonData = await Promise.all(
+  assets.map(async (a) => {
+    let transformedSrc = '';
+    let imageSrcSet = '';
+    if (a.Image) {
+      try {
+        const img = await getImage({
+          src: a.Image as any,
+          widths: [360, 720],
+        });
+        transformedSrc = img.src;
+        imageSrcSet = img.srcSet.attribute;
+      } catch {
+        // Fall back to original src when transform fails
+      }
+    }
+    return {
+      id: a.id,
+      Title: a.Title,
+      Description: a.Description,
+      Creator: a.Creator,
+      Contributor: a.Contributor,
+      Institution: a.Institution,
+      Country: a.Country,
+      Region: a.Region,
+      Subject: a.Subject,
+      Coverage: a.Coverage,
+      Language: a.Language,
+      Slug: a.Slug,
+      collection: a.collection ?? null,
+      href: a.href ?? null,
+      imageSrc: transformedSrc,
+      imageWidth: a.Image?.width ?? 0,
+      imageHeight: a.Image?.height ?? 0,
+      imageFormat: a.Image?.format ?? 'webp',
+      imageSrcSet,
+    };
+  })
+);
+
+const initialAssetsJson = JSON.stringify(assetsJsonData);
 ---
 
 <div class="search-bar" data-search-root>
@@ -331,12 +352,14 @@ const initialAssetsJson = JSON.stringify(assets.map((a) => ({
     const badge = asset.collection
       ? `<span class="collection-badge">${asset.collection === 'primary' ? 'Primary' : 'Secondary'}</span>`
       : '';
+    const srcset = asset.imageSrcSet ? ` srcset="${asset.imageSrcSet}"` : '';
+    const sizes = ` sizes="(max-width: 480px) 100vw; (max-width: 768px) 50vw; 360px"`;
     return `
             <article class="asset-card" role="listitem">
               <a href="${href}" class="asset-link">
                 <div class="card-image">
                   <img
-                    src="${asset.imageSrc}"
+                    src="${asset.imageSrc}"${srcset}${sizes}
                     alt="${asset.Title || 'Asset image'}"
                     loading="lazy"
                     decoding="async"
