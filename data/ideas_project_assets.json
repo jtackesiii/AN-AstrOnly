@@ -503,6 +503,8 @@
     "Type": "Still Image",
     "Dimensions": "640 w x 480 h, 72 ppi",
     "Collection": "Asian Takeout",
+    "id": "4577",
+    "filename": "4577-subway-passengers.webp",
     "slug": "subway-passengers"
   },
   {
@@ -7835,6 +7837,39 @@
     "slug": "traditional-japanese-lunch"
   },
   {
+    "Title": "Traditional Japanese breakfast",
+    "Creator": [],
+    "Contributor": [
+      "Withee, Sarah"
+    ],
+    "Institution": [],
+    "Source": "",
+    "Rights": "",
+    "Subject": [
+      "Food"
+    ],
+    "Language": [
+      "Japanese"
+    ],
+    "Country": [
+      "Japan"
+    ],
+    "Region": "East Asia",
+    "Latitude": "",
+    "Longitude": "",
+    "Date": "01/01/1999",
+    "Coverage": [],
+    "Type": "",
+    "Dimensions": "",
+    "Collection": "",
+    "id": "4371",
+    "filename": [
+      "4371-traditional-japanese-breakfast.webp"
+    ],
+    "description": "",
+    "slug": "traditional-japanese-breakfast"
+  },
+  {
     "Title": "Documenting 20th Century China project guide",
     "Creator": [
       "Williams, John"
@@ -15099,7 +15134,7 @@
     "Collection": "Asian Cultures Collection",
     "id": "4165",
     "filename": [
-      "4165-east-asian-ceramics-then-and-now-01-oribe-ware-ewe.webp"
+      "4165-east-asian-ceramics-then-and-now-01-oribe-ware-ewer.webp"
     ],
     "description": "Oribe-ware Ewer, from the early 17th century in Japan, Momoyama Period. The piece is high-fired stoneware, a buff colored body, probably fired in a neutral or oxidizing atmosphere, with the typical Oribe glaze combination of white glaze and a copper green poured on parts of the piece. There is pattern, design, painted on the piece, again, typical of Oribe style wares. The design was painted on the piece with an iron pigment or slip, probably painted on the piece prior to the glaze application. The resulting all-over surface decoration is typical of the exuberant energy of Momoyama art and culture. -- Gift of Robert Allerton, 1959.5 -- This piece was one of ten ceramic pieces in a special exhibition at the Art Institute of Chicago, East Asian Ceramics: Then and Now, held July 2 - November 6, 2005. The exhibit was curated by Janice Katz, assistant curator of Japanese Art, and Jay Xu, Pritzker Curator of Asian Art. An overview of the exhibition states, \"Contemporary ceramic artists in East Asia continually draw upon their cultures' highly developed traditions. An artist may use a glaze that became popular centuries earlier or experiment with a traditional glaze by changing the resulting color. Contemporary artists also quote wares of the past through form and technique. In this exhibition featuring works from China, Korea, and Japan, pairs of contemporary and premodern objects are on display. In each case, the artist of the contemporary piece consciously adopts aspects of the earlier ware while creating a thoroughly modern work of art.\". Art Institute of Chicago, Chicago, IL. Consider the element of painted design, especially the \"grid\" pattern, and the free flow (accidental?) of the copper green glaze. What might these two elements represent? Where else in Japanese art do you find a juxtaposition similar to this? Editorial assistant: Joseph Augustin. Collection Librarian: Amy Bryant. Please send any questions, comments, or content corrections to Michael Thiedeman, Professor of Art, Earlham College, Richmond, IN 47374 USA. email address: thiedmi@earlham.edu",
     "slug": "east-asian-ceramics-then-and-now-01-oribe-ware-ewer"
@@ -15138,36 +15173,6 @@
     ],
     "description": "This is a contemporary ceramic object with a fluid green glaze that pools and catches on the texture of the surface, creating a strongly accented surface that is related directly to form and the process by which the piece was formed. The color, the \"accidental\" flow of the glaze across the heavily textured surface, the white glaze that is said to cover the inside of the piece, and the casual irregularity of the form, are all references to the style of historic Oribe-ware. -- Roger L. Watson and Margaret Dornbusch funds, 2005.52 -- [A parenthetic observation: photographs and images of works of art can be very misleading. This box, in fact, is perhaps 6 or 7 inches long, yet, in this image, it could easily be mistaken as being a much larger sculptural object. Without something to indicate scale, it may be very difficult to judge the actual size of an art object from an image of the object.]. Art Institute of Chicago, Chicago, IL. What is tradition? What is the function(s) of tradition? For what types of reasons might this artist (and the other modern artists in this exhibit) refer to earlier works? What is accomplished by doing so? -- 2. Read the exhibition overview statement included with the description of the Oribe-ware Ewer, image ecasia000366, and write a response to it, indicating why you agree or disagree with it or parts of it. What are some of the questions it raises? Editorial assistant: Joseph Augustin. Collection Librarian: Amy Bryant. Please send any questions, comments, or content corrections to Michael Thiedeman, Professor of Art, Earlham College, Richmond, IN 47374 USA. Email address: thiedmi@earlham.edu.",
     "slug": "east-asian-ceramics-then-and-now-02-oribe-ware-box"
-  },
-  {
-    "Title": "Japanese ceramics: Ewer, view 2, Oribe-ware.",
-    "Creator": [],
-    "Contributor": [
-      "Thiedeman, Michael"
-    ],
-    "Institution": [
-      "Earlham College"
-    ],
-    "Source": "Photographed in exhibit at Art Institute of Chicago.",
-    "Rights": "Materials may be used for educational, non-commercial purposes only, in accordance with Fair Use policies. Acknowledgment to be given to the IDEAS Project and to the Art Institute of Chicago.",
-    "Subject": [
-      "Ceramics"
-    ],
-    "Language": [],
-    "Country": [
-      "Japan"
-    ],
-    "Region": "East Asia",
-    "Latitude": "",
-    "Longitude": "",
-    "Date": "",
-    "Coverage": [
-      "Edo-Tokugawa"
-    ],
-    "Type": "Still Image",
-    "Dimensions": "933 w  x  1200 h, 150ppi",
-    "Collection": "Asian Cultures Collection",
-    "slug": "japanese-ceramics-ewer-view-2-oribe-ware"
   },
   {
     "Title": "Head of a Transcendental Buddha",
@@ -15686,7 +15691,7 @@
     "slug": "small-black-shoes"
   },
   {
-    "Title": "Manchu shoe - side view",
+    "Title": "Manchu shoe",
     "Creator": [],
     "Contributor": [
       "Kucera, Karil"
@@ -15720,37 +15725,6 @@
     ],
     "description": "Image of a Manchu woman's shoe, showing \"platform\" heel that also made movement somewhat difficult for women, but did not entail the pain of the Chinese footbinding practice.",
     "slug": "manchu-shoe-side-view"
-  },
-  {
-    "Title": "Manchu shoe - top view",
-    "Creator": [],
-    "Contributor": [
-      "Kucera, Karil"
-    ],
-    "Institution": [
-      "St. Olaf College"
-    ],
-    "Source": "",
-    "Rights": "Materials may be used for educational, non-commercial purposes only.",
-    "Subject": [
-      "Clothing",
-      "Female"
-    ],
-    "Language": [],
-    "Country": [
-      "China"
-    ],
-    "Region": "East Asia",
-    "Latitude": "",
-    "Longitude": "",
-    "Date": "11/01/2005",
-    "Coverage": [
-      "Qing"
-    ],
-    "Type": "Still Image",
-    "Dimensions": "2560 w x 1408 h, 180 ppi",
-    "Collection": "Asian Takeout",
-    "slug": "manchu-shoe-top-view"
   },
   {
     "Title": "Summer Evening on the Sumida River",
@@ -16935,38 +16909,6 @@
     ],
     "description": "May have originally been housed in a portable shrine. Lacquer over wood with some polychrome.",
     "slug": "amida-buddha"
-  },
-  {
-    "Title": "Chairman Mao",
-    "Creator": [],
-    "Contributor": [
-      "Kucera, Karil"
-    ],
-    "Institution": [
-      "St. Olaf College"
-    ],
-    "Source": "",
-    "Rights": "Materials may be used for educational, non-commercial purposes only.",
-    "Subject": [
-      "Politicians",
-      "Prints",
-      "Historical Figures"
-    ],
-    "Language": [
-      "Chinese"
-    ],
-    "Country": [
-      "China"
-    ],
-    "Region": "East Asia",
-    "Latitude": "",
-    "Longitude": "",
-    "Date": "11/01/2005",
-    "Coverage": [],
-    "Type": "Still Image",
-    "Dimensions": "2324 w x 6121 h, 180 ppi",
-    "Collection": "Asian Takeout",
-    "slug": "chairman-mao"
   },
   {
     "Title": "Changdeokgung Palace Guards",
@@ -20565,32 +20507,6 @@
     ],
     "description": "Minaksi comes out from temple gate, 6th evening procession; Minaksi temple, Avani Mula, 2007. Keywords: minaksi, priests, processions.",
     "slug": "minaksi-coming-out-of-temple-gate"
-  },
-  {
-    "Title": "Oduvar tells story of Jnanasambandar",
-    "Creator": [],
-    "Contributor": [
-      "Davis, Richard H."
-    ],
-    "Institution": [
-      "Bard College"
-    ],
-    "Source": "",
-    "Rights": "Materials may be used for educational, non-commercial purposes only. Acknowledgment to be given to the IDEAS image database and the photographer. Photographer retains copyright.",
-    "Subject": [],
-    "Language": [],
-    "Country": [
-      "India"
-    ],
-    "Region": "South Asia",
-    "Latitude": "9.9167",
-    "Longitude": "78.1167",
-    "Date": "22/08/2007",
-    "Coverage": [],
-    "Type": "Still Image",
-    "Dimensions": "2.7 MB; 3504 by 2336 pixels",
-    "Collection": "Festivals of the Minaksi Temple",
-    "slug": "oduvar-tells-story-of-jnanasambandar"
   },
   {
     "Title": "Minaksi on Bull vehicle",
@@ -30336,36 +30252,6 @@
     "slug": "buddha-in-lotus-position-detail-of-lay-devotees-carrying-offerings"
   },
   {
-    "Title": "Auspicious figures on cave doorway, woman in Tribunga pose under tree",
-    "Creator": [],
-    "Contributor": [
-      "Benton, Cathy"
-    ],
-    "Institution": [
-      "Lake Forest College"
-    ],
-    "Source": "",
-    "Rights": "Copyright: April 2003 Cathy Benton. Images and content on this site are available for educational and research purposes, provided due recognition is given to the author. Transmission or reproduction of protected items beyond fair use requires the written permission of the photographer.",
-    "Subject": [
-      "Sculpture",
-      "Buddhism",
-      "Figures"
-    ],
-    "Language": [],
-    "Country": [
-      "India"
-    ],
-    "Region": "South Asia",
-    "Latitude": "",
-    "Longitude": "",
-    "Date": "01/01/2003",
-    "Coverage": [],
-    "Type": "Still Image",
-    "Dimensions": "960 w x 1280 h",
-    "Collection": "Religious Sites in Maharashtra",
-    "slug": "auspicious-figures-on-cave-doorway-woman-in-tribunga-pose-under-tree"
-  },
-  {
     "Title": "Auspicious figures on cave doorway, amorous couple (detail)",
     "Creator": [],
     "Contributor": [
@@ -36256,36 +36142,6 @@
     ],
     "description": "A recently active (1970's) volcano still steaming, Mt. Komagatake, Backbone Range. -- With careful monitoring, many volcanic eruptions can be predicted and precautions taken to prevent loss of life. Prevention of damage to structures and crops, however, is not possible. Unfortunately, not all predictions are completely correct. Volcano experts and disaster prevention officials were aware of the danger of an eruption at Mt. Unzen in Kyushu in 1991, but believed the main threat would be from mudflows descending the flank of the volcano. Instead, an explosive eruption sent an avalanche of hot gas and rocks hurtling down the mountain killing 41 people in a type of eruption not previously known at Mt. Unzen. Editorial assistant: Joseph Augustin. Collection Librarian: Amy Bryant. -- Please send any questions, comments, or content corrections to Michael Thiedeman, Professor of Art, Earlham College, Richmond, IN 47374 USA. Email address: thiedmi@earlham.edu -- With reference to this set of images dealing with the geology of Japan, you may wish to contact Dr. Charles Martin, Professor Emeritus, Department of Geology, Earlham College, email: martich@earlham.edu.",
     "slug": "environmental-implications-of-japans-geology-08-a-recently-active-1970s-volcano-still-steaming-mt-komagatake-backbone-range"
-  },
-  {
-    "Title": "Environmental Implications of Japan's Geology 07, Volcanic presence, Mt. Fuji.",
-    "Creator": [],
-    "Contributor": [
-      "Martin, Charles"
-    ],
-    "Institution": [
-      "Earlham College"
-    ],
-    "Source": "",
-    "Rights": "Materials may be used for educational, non-commercial purposes only, in accordance with Fair Use policies. Acknowledgment to be given to the IDEAS Project and to the photographer. Photographer retains copyright.",
-    "Subject": [
-      "Geology",
-      "Environment",
-      "Landscapes"
-    ],
-    "Language": [],
-    "Country": [
-      "Japan"
-    ],
-    "Region": "East Asia",
-    "Latitude": "",
-    "Longitude": "",
-    "Date": "",
-    "Coverage": [],
-    "Type": "Still Image",
-    "Dimensions": "1500 w  x 1009  h, 150ppi",
-    "Collection": "Asian Cultures Collection",
-    "slug": "environmental-implications-of-japans-geology-07-volcanic-presence-mt-fuji"
   },
   {
     "Title": "Environmental Implications of Japan's Geology 06, Population density, urbanization, seismic risk, high-rise buildings, Shinjuku, Tokyo.",
@@ -42549,36 +42405,6 @@
     "slug": "amida-nyorai"
   },
   {
-    "Title": "Daibutsuden, the Great Buddha Hall, at Todaiji, Nara, a video tour",
-    "Creator": [],
-    "Contributor": [
-      "Thiedeman, Michael"
-    ],
-    "Institution": [
-      "Earlham College"
-    ],
-    "Source": "",
-    "Rights": "Materials may be used for educational, non-commercial purposes only, in accordance with Fair Use policies. Acknowledgment to be given to the IDEAS Project, to Earlham College, and to the photographer. Photographer retains copyright.",
-    "Subject": [
-      "Architecture",
-      "Sculpture",
-      "Buddhism"
-    ],
-    "Language": [],
-    "Country": [
-      "Japan"
-    ],
-    "Region": "East Asia",
-    "Latitude": "",
-    "Longitude": "",
-    "Date": "",
-    "Coverage": [],
-    "Type": "Movie",
-    "Dimensions": "10:05:00",
-    "Collection": "Asian Cultures Collection",
-    "slug": "daibutsuden-the-great-buddha-hall-at-todaiji-nara-a-video-tour"
-  },
-  {
     "Title": "Korean Ceramics: Stand with a jar.",
     "Creator": [],
     "Contributor": [
@@ -45976,35 +45802,6 @@
     "slug": "yonkojun-festivities-leader"
   },
   {
-    "Title": "Yonkojun festivities",
-    "Creator": [],
-    "Contributor": [
-      "Goplen, David"
-    ],
-    "Institution": [
-      "St. Olaf College"
-    ],
-    "Source": "",
-    "Rights": "Materials may be used for educational, non-commercial purposes only.",
-    "Subject": [
-      "Celebrations",
-      "Sports and Exercise"
-    ],
-    "Language": [],
-    "Country": [
-      "South Korea"
-    ],
-    "Region": "East Asia",
-    "Latitude": "",
-    "Longitude": "",
-    "Date": "31/08/2004",
-    "Coverage": [],
-    "Type": "Moving Image",
-    "Dimensions": "00'42, 640 x 480",
-    "Collection": "Asian Takeout",
-    "slug": "yonkojun-festivities"
-  },
-  {
     "Title": "Ewha Women's University shopping district",
     "Creator": [],
     "Contributor": [
@@ -46328,37 +46125,6 @@
     ],
     "description": "This is Ewha's Women's University shopping area. Here we have a chance to see what kind of people shop in this area in Seoul, South Korea.",
     "slug": "ewhas-womens-university-shopping-district"
-  },
-  {
-    "Title": "Salmulnori",
-    "Creator": [],
-    "Contributor": [
-      "Goplen, David"
-    ],
-    "Institution": [
-      "St. Olaf College"
-    ],
-    "Source": "",
-    "Rights": "Materials may be used for educational, non-commercial purposes only.",
-    "Subject": [
-      "Music",
-      "Celebrations",
-      "Material Culture",
-      "Korean traditional drumming"
-    ],
-    "Language": [],
-    "Country": [
-      "South Korea"
-    ],
-    "Region": "East Asia",
-    "Latitude": "",
-    "Longitude": "",
-    "Date": "16/11/2004",
-    "Coverage": [],
-    "Type": "Moving Image",
-    "Dimensions": "00'37, 640 x 480",
-    "Collection": "Asian Takeout",
-    "slug": "salmulnori"
   },
   {
     "Title": "Olympic Stadium",
@@ -48633,32 +48399,6 @@
     "slug": "forbidden-city-crane-statue"
   },
   {
-    "Title": "Audio: moonlit flowers",
-    "Creator": [],
-    "Contributor": [],
-    "Institution": [
-      "St. Olaf College"
-    ],
-    "Source": "",
-    "Rights": "Materials may be used for educational, non-commercial purposes only.",
-    "Subject": [
-      "Music"
-    ],
-    "Language": [],
-    "Country": [
-      "China"
-    ],
-    "Region": "East Asia",
-    "Latitude": "",
-    "Longitude": "",
-    "Date": "",
-    "Coverage": [],
-    "Type": "Still Image",
-    "Dimensions": "",
-    "Collection": "Asian Takeout",
-    "slug": "audio-moonlit-flowers"
-  },
-  {
     "Title": "Great Wild Goose Pagoda",
     "Creator": [],
     "Contributor": [
@@ -49755,65 +49495,6 @@
     ],
     "description": "Diagram showing how a bronze food cauldron is cast using the piece mold method during the Shang dynasty.",
     "slug": "bronze-casting-diagram"
-  },
-  {
-    "Title": "Taiwan's national anthem",
-    "Creator": [],
-    "Contributor": [
-      "Eagan, Brendan"
-    ],
-    "Institution": [
-      "St. Olaf College"
-    ],
-    "Source": "",
-    "Rights": "Materials may be used for educational, non-commercial purposes only.",
-    "Subject": [
-      "Flags"
-    ],
-    "Language": [],
-    "Country": [
-      "Taiwan"
-    ],
-    "Region": "East Asia",
-    "Latitude": "",
-    "Longitude": "",
-    "Date": "01/01/2005",
-    "Coverage": [],
-    "Type": "Sound",
-    "Dimensions": "",
-    "Collection": "Asian Takeout",
-    "slug": "taiwans-national-anthem"
-  },
-  {
-    "Title": "Anthem--China - People's Republic of China 1949 - present",
-    "Creator": [],
-    "Contributor": [
-      "Eagan, Brendan"
-    ],
-    "Institution": [
-      "St. Olaf College"
-    ],
-    "Source": "Recording.",
-    "Rights": "Materials may be used for educational, non-commercial purposes only.",
-    "Subject": [
-      "Flags",
-      "Music"
-    ],
-    "Language": [
-      "Chinese"
-    ],
-    "Country": [
-      "China"
-    ],
-    "Region": "East Asia",
-    "Latitude": "",
-    "Longitude": "",
-    "Date": "01/01/2005",
-    "Coverage": [],
-    "Type": "Sound",
-    "Dimensions": "00'45",
-    "Collection": "Asian Takeout",
-    "slug": "anthem-china-peoples-republic-of-china-1949-present"
   },
   {
     "Title": "Mail Box",
@@ -68369,37 +68050,6 @@
     "slug": "portrait-of-an-artist-as-a-nun"
   },
   {
-    "Title": "Profile of an Ancient Warrior",
-    "Creator": [
-      "Yoshida, Hodaka"
-    ],
-    "Contributor": [
-      "Flaten Art Museum"
-    ],
-    "Institution": [
-      "St. Olaf College"
-    ],
-    "Source": "",
-    "Rights": "Materials may be used for educational, non-commercial purposes only. Acknowledgment to be given to the ASIANetwork-Luce Asian Art in the Undergraduate Curriculum Project and to the college from whose collection the work comes. The individual college retains copyright to the work.",
-    "Subject": [
-      "Arts",
-      "Prints"
-    ],
-    "Language": [],
-    "Country": [
-      "Japan"
-    ],
-    "Region": "East Asia",
-    "Latitude": "",
-    "Longitude": "",
-    "Date": "",
-    "Coverage": [],
-    "Type": "Still Image",
-    "Dimensions": "",
-    "Collection": "ASIANetwork-Luce Asian Art in the Undergraduate Curriculum Project",
-    "slug": "profile-of-an-ancient-warrior"
-  },
-  {
     "Title": "Movement",
     "Creator": [
       "Yoshida, Toshi"
@@ -76308,36 +75958,6 @@
     ],
     "description": "Bronze; 6-1/2 inches (H) x 2 (D) x 3 (W).",
     "slug": "shiva-in-his-yabyum-with-his-sakti"
-  },
-  {
-    "Title": "Chinese Invasion of Tibet and Escape of the Dalai Lama",
-    "Creator": [],
-    "Contributor": [
-      "Emison Art Museum"
-    ],
-    "Institution": [
-      "DePauw University"
-    ],
-    "Source": "",
-    "Rights": "Materials may be used for educational, non-commercial purposes only. Acknowledgment to be given to the ASIANetwork-Luce Asian Art in the Undergraduate Curriculum Project and to the college from whose collection the work comes. The individual college retains copyright to the work.",
-    "Subject": [
-      "Arts",
-      "Painting",
-      "Buddhism"
-    ],
-    "Language": [],
-    "Country": [
-      "Tibet"
-    ],
-    "Region": "East Asia",
-    "Latitude": "",
-    "Longitude": "",
-    "Date": "",
-    "Coverage": [],
-    "Type": "Still Image",
-    "Dimensions": "",
-    "Collection": "ASIANetwork-Luce Asian Art in the Undergraduate Curriculum Project",
-    "slug": "chinese-invasion-of-tibet-and-escape-of-the-dalai-lama"
   },
   {
     "Title": "Padmasambhava (Thangka)",
@@ -84442,37 +84062,6 @@
     "slug": "japanese-carved-geese"
   },
   {
-    "Title": "no-id",
-    "Creator": [],
-    "Contributor": [
-      "Trout Gallery"
-    ],
-    "Institution": [],
-    "Source": "",
-    "Rights": "Materials may be used for educational, non-commercial purposes only. Acknowledgment to be given to the ASIANetwork-Luce Asian Art in the Undergraduate Curriculum Project and to the college from whose collection the work comes. The individual college retains copyright to the work.",
-    "Subject": [
-      "Arts",
-      "Daoism",
-      "Figures",
-      "Traditional folk art"
-    ],
-    "Language": [],
-    "Country": [
-      "China"
-    ],
-    "Region": "East Asia",
-    "Latitude": "",
-    "Longitude": "",
-    "Date": "",
-    "Coverage": [
-      "Qing"
-    ],
-    "Type": "Still Image",
-    "Dimensions": "",
-    "Collection": "ASIANetwork-Luce Asian Art in the Undergraduate Curriculum Project",
-    "slug": "-4"
-  },
-  {
     "Title": "Porcelain bowl",
     "Creator": [],
     "Contributor": [
@@ -85305,34 +84894,6 @@
     ],
     "description": "20x26 Japanese colored lithograph depicting one of the eight scenes from the Sino-Japanese War.",
     "slug": "japanese-colored-lithograph-6"
-  },
-  {
-    "Title": "Japanese colored lithograph-#5",
-    "Creator": [],
-    "Contributor": [
-      "Trout Gallery"
-    ],
-    "Institution": [
-      "Dickinson College"
-    ],
-    "Source": "",
-    "Rights": "Materials may be used for educational, non-commercial purposes only. Acknowledgment to be given to the ASIANetwork-Luce Asian Art in the Undergraduate Curriculum Project and to the college from whose collection the work comes. The individual college retains copyright to the work.",
-    "Subject": [],
-    "Language": [
-      "Japanese"
-    ],
-    "Country": [
-      "Japan"
-    ],
-    "Region": "East Asia",
-    "Latitude": "",
-    "Longitude": "",
-    "Date": "",
-    "Coverage": [],
-    "Type": "Still Image",
-    "Dimensions": "2044 w x 1469 h, 300 ppi",
-    "Collection": "ASIANetwork-Luce Asian Art in the Undergraduate Curriculum Project",
-    "slug": "japanese-colored-lithograph-5"
   },
   {
     "Title": "Japanese colored lithograph-#4",
@@ -86220,37 +85781,6 @@
     ],
     "description": "One of nineteen prints which illustrate the process of making a multi-block multicolor woodblock print. The print reproduced is the view of Asakusa Kinryuzan (Asakusa Kannon Temple) from Ando Hiroshige??? s Toto yukimi hakkei (Eight Views of Snow in the Eastern Capital).",
     "slug": "after-hiroshige-front-view-stage-14"
-  },
-  {
-    "Title": "After Hiroshige, front view stage 13",
-    "Creator": [],
-    "Contributor": [
-      "Charles E. Shain Library"
-    ],
-    "Institution": [
-      "Connecticut College"
-    ],
-    "Source": "",
-    "Rights": "Materials may be used for educational, non-commercial purposes only. Acknowledgment to be given to the ASIANetwork-Luce Asian Art in the Undergraduate Curriculum Project and to the college from whose collection the work comes. The individual college retains copyright to the work.",
-    "Subject": [
-      "Arts",
-      "Prints"
-    ],
-    "Language": [
-      "Japanese"
-    ],
-    "Country": [
-      "Japan"
-    ],
-    "Region": "East Asia",
-    "Latitude": "",
-    "Longitude": "",
-    "Date": "",
-    "Coverage": [],
-    "Type": "Still Image",
-    "Dimensions": "",
-    "Collection": "ASIANetwork-Luce Asian Art in the Undergraduate Curriculum Project",
-    "slug": "after-hiroshige-front-view-stage-13"
   },
   {
     "Title": "After Hiroshige, front view stage 12",
@@ -87430,42 +86960,6 @@
     ],
     "description": "This pair of paintings was painted by an artist of the \"Shanghai School\" at that time a derogatory term applied by the traditionalists. He was a member of a family of professional artists. The inscription: Painted in the summer of 1872 in the reign of Emperor Tangzhi by Fuchang, Ren Zun, in Wumen.",
     "slug": "geese-on-a-pond-b"
-  },
-  {
-    "Title": "Geese on a Pond [A]",
-    "Creator": [
-      "Ren, Xun"
-    ],
-    "Contributor": [
-      "Chu-Griffis Art Collection"
-    ],
-    "Institution": [
-      "Connecticut College"
-    ],
-    "Source": "",
-    "Rights": "Materials may be used for educational, non-commercial purposes only. Acknowledgment to be given to the ASIANetwork-Luce Asian Art in the Undergraduate Curriculum Project and to the college from whose collection the work comes. The individual college retains copyright to the work.",
-    "Subject": [
-      "Arts",
-      "Calligraphy",
-      "Painting"
-    ],
-    "Language": [
-      "Chinese"
-    ],
-    "Country": [
-      "China"
-    ],
-    "Region": "East Asia",
-    "Latitude": "",
-    "Longitude": "",
-    "Date": "",
-    "Coverage": [
-      "Qing"
-    ],
-    "Type": "Still Image",
-    "Dimensions": "",
-    "Collection": "ASIANetwork-Luce Asian Art in the Undergraduate Curriculum Project",
-    "slug": "geese-on-a-pond-a"
   },
   {
     "Title": "Mother and children",
@@ -92281,35 +91775,6 @@
     "slug": "kerman-southern-persia-rug-border-narrative-detail"
   },
   {
-    "Title": "Kerman (Southern Persia) Rug (baby detail)",
-    "Creator": [],
-    "Contributor": [],
-    "Institution": [],
-    "Source": "",
-    "Rights": "",
-    "Subject": [],
-    "Language": [],
-    "Country": [
-      "Iran"
-    ],
-    "Region": "Middle East",
-    "Latitude": "",
-    "Longitude": "",
-    "Date": "",
-    "Coverage": [
-      "20th century"
-    ],
-    "Type": "Still Image",
-    "Dimensions": "",
-    "Collection": "ASIANetwork-Luce Asian Art in the Undergraduate Curriculum Project",
-    "id": "1920",
-    "filename": [
-      "1920-kerman-southern-persia-rug-baby-detail.webp"
-    ],
-    "description": "This rug was donated by Bernhard A. Johnson (1919-1963) perhaps in the 40s, when he purchased it in Baghdad. Collection #: 212.",
-    "slug": "kerman-southern-persia-rug-baby-detail"
-  },
-  {
     "Title": "Book - Koran manuscript (cover)",
     "Creator": [],
     "Contributor": [],
@@ -93268,7 +92733,8 @@
     "Collection": "ASIANetwork-Luce Asian Art in the Undergraduate Curriculum Project",
     "id": "1922",
     "filename": [
-      "1922-kerman-southern-persia-rug-narrative-detail.webp"
+      "1922-kerman-southern-persia-rug-narrative-detail.webp",
+      "1955-kerman-southern-persia-rug-border-narrative-detail.webp"
     ],
     "description": "This rug was donated by Bernhard A. Johnson (1919-1963) perhaps in the 40s, when he purchased it in Baghdad. Collection #: 212.",
     "slug": "kerman-southern-persia-rug-narrative-detail"
@@ -96845,37 +96311,6 @@
     "slug": "minatogawa-jinja-cabinet-of-historical-souvenirs-for-sale"
   },
   {
-    "Title": "Minatogawa Jinja - Chart detailing \"years of misfortune\" (yakudoshi)",
-    "Creator": [],
-    "Contributor": [
-      "Gardiner, David L."
-    ],
-    "Institution": [
-      "Colorado College"
-    ],
-    "Source": "",
-    "Rights": "Materials may be used for educational, non-commercial purposes only. Acknowledgment to be given to the IDEAS image database and the photographer. Photographer retains copyright.",
-    "Subject": [
-      "Sites",
-      "Shinto"
-    ],
-    "Language": [
-      "Japanese"
-    ],
-    "Country": [
-      "Japan"
-    ],
-    "Region": "East Asia",
-    "Latitude": "34.666667",
-    "Longitude": "135.116667",
-    "Date": "10/07/2002",
-    "Coverage": [],
-    "Type": "Still Image",
-    "Dimensions": "640 w x 480 h, 72 ppi",
-    "Collection": "Japanese Religion Images",
-    "slug": "minatogawa-jinja-chart-detailing-years-of-misfortune-yakudoshi"
-  },
-  {
     "Title": "Minatogawa Jinja - Entrance to grove marking Kusunoki's death place",
     "Creator": [],
     "Contributor": [
@@ -96944,35 +96379,6 @@
     ],
     "description": "This plaque tells of the founding of Minatogawa Shrine. It notes that the shrine was created by order of the Meiji Emperor in 1868 in honor of Kusunoki Masanari, who died here in 1336 along with fifteen of his family members, all of whom committed suicide.",
     "slug": "minatogawa-jinja-plaque-describing-historical-origins-of-the-shrine"
-  },
-  {
-    "Title": "Minatogawa Jinja - Portal marking grove where Kusunoki Masanari died",
-    "Creator": [],
-    "Contributor": [
-      "Gardiner, David L."
-    ],
-    "Institution": [
-      "Colorado College"
-    ],
-    "Source": "",
-    "Rights": "Materials may be used for educational, non-commercial purposes only. Acknowledgment to be given to the IDEAS image database and the photographer. Photographer retains copyright.",
-    "Subject": [
-      "Sites",
-      "Shinto"
-    ],
-    "Language": [],
-    "Country": [
-      "Japan"
-    ],
-    "Region": "East Asia",
-    "Latitude": "34.666667",
-    "Longitude": "135.116667",
-    "Date": "10/07/2002",
-    "Coverage": [],
-    "Type": "Still Image",
-    "Dimensions": "640 w x 480 h, 72 ppi",
-    "Collection": "Japanese Religion Images",
-    "slug": "minatogawa-jinja-portal-marking-grove-where-kusunoki-masanari-died"
   },
   {
     "Title": "Minatogawa Jinja - Community relations at Minatogawa Jinja",
@@ -105622,36 +105028,6 @@
     "slug": "thorp-collection-003-throne-room-section-forbidden-city-from-the-air-beijing"
   },
   {
-    "Title": "Thorp Collection 002, Altar of Heaven from the air, Beijing",
-    "Creator": [],
-    "Contributor": [
-      "Collection of James Thorp"
-    ],
-    "Institution": [
-      "Earlham College"
-    ],
-    "Source": "",
-    "Rights": "Materials may be used for educational, non-commercial purposes only, in accordance with Fair Use policies. Acknowledgment to be given to the IDEAS Project and to Earlham College.",
-    "Subject": [
-      "Architecture"
-    ],
-    "Language": [],
-    "Country": [
-      "China"
-    ],
-    "Region": "East Asia",
-    "Latitude": "",
-    "Longitude": "",
-    "Date": "",
-    "Coverage": [
-      "Ming"
-    ],
-    "Type": "Still Image",
-    "Dimensions": "960 w  x  642 h, 96 ppi",
-    "Collection": "Asian Cultures Collection",
-    "slug": "thorp-collection-002-altar-of-heaven-from-the-air-beijing"
-  },
-  {
     "Title": "Thorp Collection 051, houseboats, Wanchin",
     "Creator": [],
     "Contributor": [
@@ -105989,34 +105365,6 @@
     ],
     "description": "These pieces had been left outside, on the ground next to the kiln. Some have obvious rough spots on them and may be pieces that will be re-fired. Editorial assistant: Sandy Augustin. Collection Librarian: Amy Bryant. Please send any questions, comments, or content corrections to Michael Thiedeman, Professor of Art, Earlham College, Richmond, IN 47374 USA. Email address: thiedmi@earlham.edu.",
     "slug": "tamba-pottery-view-13-pots-left-on-ground-near-kiln"
-  },
-  {
-    "Title": "Tamba pottery, view 12., detail of the Ichino kiln",
-    "Creator": [],
-    "Contributor": [
-      "Thiedeman, Michael"
-    ],
-    "Institution": [
-      "Earlham College"
-    ],
-    "Source": "",
-    "Rights": "Materials may be used for educational, non-commercial purposes only, in accordance with Fair Use policies. Acknowledgment to be given to the IDEAS Project and to the photographer. Photographer retains copyright.",
-    "Subject": [
-      "Ceramics"
-    ],
-    "Language": [],
-    "Country": [
-      "Japan"
-    ],
-    "Region": "East Asia",
-    "Latitude": "",
-    "Longitude": "",
-    "Date": "",
-    "Coverage": [],
-    "Type": "Still Image",
-    "Dimensions": "899 h  x  615 w, 96 ppi",
-    "Collection": "Asian Cultures Collection",
-    "slug": "tamba-pottery-view-12-detail-of-the-ichino-kiln"
   },
   {
     "Title": "Tamba pottery, view 11., the Ichino kiln",
@@ -122777,37 +122125,6 @@
     "slug": "small-round-celadon-pot-1"
   },
   {
-    "Title": "Bronze Incised Belt Hook with inlay",
-    "Creator": [],
-    "Contributor": [
-      "Collection of James Thorp"
-    ],
-    "Institution": [
-      "Earlham College"
-    ],
-    "Source": "",
-    "Rights": "Materials may be used for educational, non-commercial purposes only. Acknowledgment to be given to the ASIANetwork-Luce Asian Art in the Undergraduate Curriculum Project and to the college from whose collection the work comes. The individual college retains copyright to the work.",
-    "Subject": [
-      "Arts",
-      "Clothing"
-    ],
-    "Language": [],
-    "Country": [
-      "China"
-    ],
-    "Region": "East Asia",
-    "Latitude": "",
-    "Longitude": "",
-    "Date": "",
-    "Coverage": [
-      "Han"
-    ],
-    "Type": "Still Image",
-    "Dimensions": "",
-    "Collection": "ASIANetwork-Luce Asian Art in the Undergraduate Curriculum Project",
-    "slug": "bronze-incised-belt-hook-with-inlay"
-  },
-  {
     "Title": "Blue Glass Vase with Box",
     "Creator": [],
     "Contributor": [
@@ -122882,7 +122199,7 @@
     "slug": "bronze-inscribed-mirror-view-of-back-with-decoration"
   },
   {
-    "Title": "Bronze Incised Belt Hook with inlay - detail",
+    "Title": "Bronze Incised Belt Hook with inlay",
     "Creator": [],
     "Contributor": [
       "Collection of James Thorp"
@@ -122912,10 +122229,10 @@
     "Collection": "ASIANetwork-Luce Asian Art in the Undergraduate Curriculum Project",
     "id": "1062",
     "filename": [
-      "1062-bronze-incised-belt-hook-with-inlay-detail.webp"
+      "1062-bronze-incised-belt-hook-with-inlay.webp"
     ],
     "description": "Detail of remains of gold inlay in bronze belt hook.",
-    "slug": "bronze-incised-belt-hook-with-inlay-detail"
+    "slug": "bronze-incised-belt-hook-with-inlay"
   },
   {
     "Title": "Bronze Incised Belt Hook with inlay - view 1",
@@ -124409,6 +123726,7 @@
     "Collection": "ASIANetwork-Luce Asian Art in the Undergraduate Curriculum Project",
     "id": "1013",
     "filename": [
+      "1012-carved-gourd-with-literary-scenes-top-view.webp"
       "1013-carved-gourd-with-literary-scenes-1-view-1.webp",
       "1014-chinese-carved-gourd-with-literary-scenes-1-view-2.webp",
       "1015-chinese-carved-gourd-with-literary-scenes-1-view-3.webp",
@@ -124416,8 +123734,7 @@
       "1017-chinese-carved-gourd-with-literary-scenes-2-view-1.webp",
       "1018-chinese-carved-gourd-with-literary-scenes-2-view-2.webp",
       "1019-chinese-carved-gourd-with-literary-scenes-2-view-3.webp",
-      "1020-chinese-carved-gourd-with-literary-scenes-2-view-4.webp",
-      "1016-chinese-carved-nuts-with-literary-scenes-1-view-3.webp"
+      "1020-chinese-carved-gourd-with-literary-scenes-2-view-4.webp"
     ],
     "description": "1 1/2\"h x 1 3/4\"l (including base). Side view of finely carved gourd showing scenes from literature and opera.",
     "slug": "carved-gourd-with-literary-scenes"
@@ -125898,38 +125215,6 @@
     ],
     "description": "",
     "slug": "fox-woman"
-  },
-  {
-    "Title": "Kaika Sanjuroku kaiseki (Thirty-six Modern Restaurants)",
-    "Creator": [
-      "Kunichika, Toyohara"
-    ],
-    "Contributor": [],
-    "Institution": [
-      "Carleton College"
-    ],
-    "Source": "",
-    "Rights": "Materials may be used for educational, non-commercial purposes only. Acknowledgment to be given to the ASIANetwork-Luce Asian Art in the Undergraduate Curriculum Project and to the college from whose collection the work comes. The individual college retains copyright to the work.",
-    "Subject": [
-      "Arts",
-      "Calligraphy",
-      "Prints"
-    ],
-    "Language": [
-      "Japanese"
-    ],
-    "Country": [
-      "Japan"
-    ],
-    "Region": "East Asia",
-    "Latitude": "",
-    "Longitude": "",
-    "Date": "",
-    "Coverage": [],
-    "Type": "Still Image",
-    "Dimensions": "",
-    "Collection": "ASIANetwork-Luce Asian Art in the Undergraduate Curriculum Project",
-    "slug": "kaika-sanjuroku-kaiseki-thirty-six-modern-restaurants"
   },
   {
     "Title": "Kiosk in Woods",
