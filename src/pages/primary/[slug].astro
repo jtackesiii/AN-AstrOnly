@@ -82,41 +82,43 @@ const validImages = images.filter((img): img is ImageMetadata => img !== null);
   .asset-detail-page {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 2rem;
-    font-family: system-ui, sans-serif;
+    padding: var(--space-lg);
+    font-family: var(--font-body);
   }
 
   .asset-header {
     text-align: center;
-    margin-bottom: 3rem;
-    padding-bottom: 2rem;
-    border-bottom: 1px solid #e5e7eb;
+    margin-bottom: var(--space-xl);
+    padding-bottom: var(--space-lg);
+    border-bottom: 1px solid var(--color-secondary);
   }
 
   .asset-header h1 {
-    font-size: 2rem;
-    margin-bottom: 0.5rem;
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 1.25rem + 2vw, 2.75rem);
+    margin-bottom: var(--space-sm);
+    color: var(--color-primary);
   }
 
   .asset-id {
-    color: #6b7280;
+    color: var(--color-text-muted);
     font-size: 0.875rem;
   }
 
   .asset-image-section {
-    margin: 3rem 0;
+    margin: var(--space-xl) 0;
     text-align: center;
   }
 
   .asset-fullimage {
     max-width: 100%;
     height: auto;
-    border-radius: 0.5rem;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
   }
 
   .asset-metadata {
-    margin-top: 3rem;
+    margin-top: var(--space-xl);
   }
 
   .metadata-table {
@@ -126,17 +128,17 @@ const validImages = images.filter((img): img is ImageMetadata => img !== null);
   }
 
   .metadata-table td {
-    padding: 0.75rem 1rem;
+    padding: var(--space-sm) var(--space-md);
     text-align: left;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--color-secondary);
   }
 
   .metadata-table tr:nth-child(even) td {
-    background: #f9fafb;
+    background: var(--color-bg);
   }
 
   .metadata-table tr:hover td {
-    background: #f3f4f6;
+    background: var(--color-bg);
   }
 
   @media (max-width: 640px) {
@@ -148,16 +150,16 @@ const validImages = images.filter((img): img is ImageMetadata => img !== null);
     }
 
     .metadata-table tr {
-      margin-bottom: 1rem;
-      background: #f9fafb;
-      border-radius: 0.375rem;
-      border: 1px solid #e5e7eb;
-      padding: 0.75rem;
+      margin-bottom: var(--space-sm);
+      background: var(--color-bg);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-secondary);
+      padding: var(--space-sm);
     }
 
     .metadata-table td {
       border-bottom: none;
-      padding: 0.25rem 0;
+      padding: var(--space-xs) 0;
       display: flex;
       justify-content: space-between;
     }
@@ -165,17 +167,17 @@ const validImages = images.filter((img): img is ImageMetadata => img !== null);
     .metadata-table td::before {
       content: attr(data-label);
       font-weight: 600;
-      color: #6b7280;
-      margin-right: 0.75rem;
+      color: var(--color-text-muted);
+      margin-right: var(--space-sm);
       flex-shrink: 0;
     }
   }
   .image-placeholder {
-    margin: 3rem 0;
-    padding: 2rem;
-    background: #f9fafb;
-    border-radius: 0.5rem;
-    color: #6b7280;
+    margin: var(--space-xl) 0;
+    padding: var(--space-lg);
+    background: var(--color-bg);
+    border-radius: var(--radius-md);
+    color: var(--color-text-muted);
     text-align: center;
   }
 </style>

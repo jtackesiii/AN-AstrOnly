@@ -69,55 +69,55 @@ const recentAssets = (await getSearchAssetsByDateRange(yearStart, today)).slice(
   .home {
     display: flex;
     flex-direction: column;
-    padding: max(2rem, 10dvh) 1rem 4rem;
+    padding: var(--space-xl) var(--space-sm) var(--space-md) var(--space-lg);
     box-sizing: border-box;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-      Helvetica, Arial, sans-serif;
-    color: #111827;
-    background: #fff;
+    font-family: var(--font-body);
+    color: var(--color-text-primary);
+    background: var(--color-bg);
   }
 
   .home-inner {
     width: 100%;
-    max-width: 44rem;
+    max-width: var(--container-xl);
     margin-inline: auto;
     text-align: center;
   }
 
   .home-carousel {
     width: 100%;
-    max-width: 75rem;
-    margin: 3rem auto 0;
+    max-width: var(--container-xl);
+    margin: var(--space-lg) auto 0;
     text-align: left;
   }
 
   h1 {
-    font-size: clamp(2.25rem, 1.75rem + 2.5vw, 3.25rem);
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 1.75rem + 2.5vw, 3rem);
     font-weight: 700;
     line-height: 1.1;
     letter-spacing: -0.02em;
-    margin: 0 0 2rem;
+    margin: 0 0 var(--space-sm);
   }
 
   .search-form {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.375rem 0.375rem 0.375rem 1.125rem;
-    background: #fff;
-    border: 1px solid #d1d5db;
-    border-radius: 9999px;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    gap: var(--space-sm);
+    padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-md);
+    background: var(--color-surface);
+    border: 1px solid var(--color-secondary);
+    border-radius: var(--radius-pill);
+    transition: var(--transition-base);
   }
 
   .search-form:focus-within {
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(200, 75, 49, 0.15);
   }
 
   .search-icon {
     flex-shrink: 0;
-    color: #6b7280;
+    color: var(--color-text-muted);
   }
 
   .search-input {
@@ -126,7 +126,7 @@ const recentAssets = (await getSearchAssetsByDateRange(yearStart, today)).slice(
     padding: 0.625rem 0.25rem;
     font: inherit;
     font-size: 1.0625rem;
-    color: #111827;
+    color: var(--color-text-primary);
     background: transparent;
     border: none;
   }
@@ -136,7 +136,7 @@ const recentAssets = (await getSearchAssetsByDateRange(yearStart, today)).slice(
   }
 
   .search-input::placeholder {
-    color: #9ca3af;
+    color: var(--color-text-muted);
   }
 
   .search-button {
@@ -145,21 +145,21 @@ const recentAssets = (await getSearchAssetsByDateRange(yearStart, today)).slice(
     font: inherit;
     font-size: 0.9375rem;
     font-weight: 600;
-    color: #fff;
-    background: #2563eb;
-    border: 1px solid #2563eb;
-    border-radius: 9999px;
+    color: var(--color-bg);
+    background: var(--color-accent);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-pill);
     cursor: pointer;
-    transition: background-color 0.15s ease, border-color 0.15s ease;
+    transition: var(--transition-base);
   }
 
   .search-button:hover {
-    background: #1d4ed8;
-    border-color: #1d4ed8;
+    background: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
   }
 
   .search-button:focus-visible {
-    outline: 2px solid #1d4ed8;
+    outline: 2px solid var(--color-accent);
     outline-offset: 2px;
   }
 

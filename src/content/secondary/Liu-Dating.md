@@ -46,7 +46,9 @@ Use at least three sources on 1920s China, available through Preston Library. Ou
 1. Who is your persona, and why would someone of their gender, class and place want what they want? Which sources shaped these choices? 
 2. Point to one detail your sources could not give you, which you had to invent. Why do you think it is plausible?
 
-#### Help Received. End with your Help Received statement. List any AI tools you used for images, along with anyone who helped you.
+#### Help Received. 
+
+End with your Help Received statement. List any AI tools you used for images, along with anyone who helped you.
 
 **NO AI in your writing.** Do not use AI to draft, rewrite or polish any part of your text.
 
@@ -95,7 +97,9 @@ Same-sex desire was dangerous to express during the Cultural Revolution. If your
 Who is your persona, and why would someone of their class background and place want what they want? Which sources shaped these choices?
 Put your two personas side by side. What made someone attractive in the 1920s, and what made someone attractive during the Cultural Revolution? Who had the power to approve a marriage in each era?
 
-#### Help Received. End with your Help Received statement. List every AI tool you used for images or video, with the prompts you gave it, along with anyone who helped you.
+#### Help Received. 
+
+End with your Help Received statement. List every AI tool you used for images or video, with the prompts you gave it, along with anyone who helped you.
 
 **NO AI in your writing.** Do not use AI to draft, rewrite or polish any part of your text.
 

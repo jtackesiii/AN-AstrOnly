@@ -59,17 +59,18 @@ const cards = (
   .container {
     width: 100%;
     box-sizing: border-box;
-    padding: 2rem clamp(1rem, 3vw, 3rem) 4rem;
+    padding: var(--space-lg) clamp(var(--space-sm), 3vw, var(--space-xl)) var(--space-md) var(--space-xl);
   }
 
   h1 {
-    font-size: 2rem;
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 1.25rem + 2vw, 2.75rem);
     font-weight: 700;
-    margin-bottom: 0.5rem;
+    margin-bottom: var(--space-sm);
   }
 
   .intro {
-    color: #4b5563;
-    margin-bottom: 1rem;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-sm);
   }
 </style>

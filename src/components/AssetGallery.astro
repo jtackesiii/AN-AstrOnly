@@ -35,27 +35,27 @@ const { images, title } = Astro.props as Props;
 
 <style>
   .asset-gallery {
-    margin: 3rem 0;
+    margin: var(--space-xl) 0;
   }
 
   .gallery-container {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: var(--space-md);
   }
 
   .gallery-item {
     position: relative;
     overflow: hidden;
-    border-radius: 0.5rem;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
   }
 
   .gallery-image {
     width: 100%;
     height: auto;
     display: block;
-    transition: transform 0.3s ease;
+    transition: transform var(--transition-base);
   }
 
   .gallery-image:hover {
@@ -75,11 +75,11 @@ const { images, title } = Astro.props as Props;
   }
 
   .image-placeholder {
-    margin: 3rem 0;
-    padding: 2rem;
-    background: #f9fafb;
-    border-radius: 0.5rem;
-    color: #6b7280;
+    margin: var(--space-xl) 0;
+    padding: var(--space-xl) var(--space-xl);
+    background: var(--color-bg);
+    border-radius: var(--radius-md);
+    color: var(--color-text-muted);
     text-align: center;
   }
 

@@ -158,9 +158,8 @@ const trackId = `${baseId}-track`;
     width: 100%;
     max-width: 75rem;
     margin-inline: auto;
-    color: #111827;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-      Roboto, Helvetica, Arial, sans-serif;
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
   }
 
   .carousel-header {
@@ -168,15 +167,17 @@ const trackId = `${baseId}-track`;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    margin-bottom: 1rem;
+    margin-bottom: var(--space-sm);
   }
 
   .carousel-title {
     margin: 0;
+    font-family: var(--font-heading);
     font-size: 1.25rem;
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.01em;
+    color: var(--color-primary);
     text-align: left;
   }
 
@@ -198,22 +199,21 @@ const trackId = `${baseId}-track`;
     width: 2.75rem;
     height: 2.75rem;
     padding: 0;
-    color: #374151;
-    background: #fff;
-    border: 1px solid #d1d5db;
-    border-radius: 9999px;
+    color: var(--color-text-muted);
+    background: var(--color-surface);
+    border: 1px solid var(--color-secondary);
+    border-radius: var(--radius-pill);
     cursor: pointer;
-    transition: border-color 0.15s ease, color 0.15s ease,
-      background-color 0.15s ease;
+    transition: var(--transition-base);
   }
 
   .carousel-btn:hover:not(:disabled) {
-    border-color: #3b82f6;
-    color: #1d4ed8;
+    border-color: var(--color-accent);
+    color: var(--color-accent);
   }
 
   .carousel-btn:focus-visible {
-    outline: 2px solid #1d4ed8;
+    outline: 2px solid var(--color-accent);
     outline-offset: 2px;
   }
 
@@ -226,19 +226,19 @@ const trackId = `${baseId}-track`;
     display: flex;
     gap: 1rem;
     margin: 0;
-    padding: 0.25rem;
+    padding: var(--space-xs);
     list-style: none;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: 0.25rem;
+    scroll-padding-inline: var(--space-xs);
     scrollbar-width: thin;
-    scrollbar-color: #d1d5db transparent;
+    scrollbar-color: var(--color-secondary) transparent;
   }
 
   .carousel-track:focus-visible {
-    outline: 2px solid #1d4ed8;
+    outline: 2px solid var(--color-accent);
     outline-offset: 2px;
-    border-radius: 0.5rem;
+    border-radius: var(--radius-md);
   }
 
   .carousel-item {
