@@ -504,7 +504,7 @@
     "Dimensions": "640 w x 480 h, 72 ppi",
     "Collection": "Asian Takeout",
     "id": "4577",
-    "filename": "4577-subway-passengers.webp",
+    "filename": ["4577-subway-passengers.webp"],
     "slug": "subway-passengers"
   },
   {
@@ -123726,7 +123726,7 @@
     "Collection": "ASIANetwork-Luce Asian Art in the Undergraduate Curriculum Project",
     "id": "1013",
     "filename": [
-      "1012-carved-gourd-with-literary-scenes-top-view.webp"
+      "1012-carved-gourd-with-literary-scenes-top-view.webp",
       "1013-carved-gourd-with-literary-scenes-1-view-1.webp",
       "1014-chinese-carved-gourd-with-literary-scenes-1-view-2.webp",
       "1015-chinese-carved-gourd-with-literary-scenes-1-view-3.webp",
