@@ -1,30 +1,25 @@
 ---
 import { getCollection } from 'astro:content';
-import type { ImageMetadata } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SearchBar from '../../components/SearchBar.astro';
 import { parsePrimaryDate } from '../../lib/search-assets';
+import { resolveImage } from '../../lib/image-loaders';
 
 const entries = await getCollection('assets').catch((error) => {
   console.error('Failed to load primary assets:', error);
   return [];
 });
 
-// Lazy glob (no eager): defers image metadata extraction from dev-server
-// startup to first request, and Vite caches each module afterwards.
-const imageLoaders = import.meta.glob<ImageMetadata>('../../../assets/media/*.{jpg,jpeg,png,gif,webp}', { import: 'default' });
-
 // Only include entries that have a slug and a resolvable image; resolve
-// just the needed metadata lazily via the dynamic loader.
+// just the needed metadata lazily via the shared image loader.
 const cards = (
   await Promise.all(
     entries
       .filter((entry) => entry.data.slug && entry.data.filename && entry.data.filename[0])
       .map(async (entry) => {
         const filename = entry.data.filename![0];
-        const loader = imageLoaders[`../../../assets/media/${filename}`];
-        if (!loader) return null;
-        const image = await loader();
+        const image = await resolveImage(filename);
+        if (!image) return null;
         return {
           id: entry.data.id as string,
           Title: entry.data.Title as string,

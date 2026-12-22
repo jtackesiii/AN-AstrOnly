@@ -1,38 +1,43 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { fileURLToPath } from 'node:url';
-import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { z } from 'astro/zod';
+import { readFileSync, readdirSync } from 'node:fs';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+const itemsDir = join(__dirname, '../data/ideas_project_assets');
 
 const assetsLoader = defineCollection({
   loader: async () => {
-    const __dirname = dirname(fileURLToPath(import.meta.url));
-    const dataPath = join(__dirname, '../data/ideas_project_assets.json');
-    const data = JSON.parse(readFileSync(dataPath, 'utf-8'));
-    return data.map((entry: any) => ({
-      id: String(entry.id),
-      Title: entry.Title,
-      Creator: entry.Creator,
-      Contributor: entry.Contributor,
-      Institution: entry.Institution,
-      Source: entry.Source,
-      Rights: entry.Rights,
-      Subject: entry.Subject,
-      Language: entry.Language,
-      Country: entry.Country,
-      Region: entry.Region,
-      Latitude: entry.Latitude,
-      Longitude: entry.Longitude,
-      Date: entry.Date,
-      Coverage: entry.Coverage,
-      Type: entry.Type,
-      Dimensions: entry.Dimensions,
-      Collection: entry.Collection,
-      filename: entry.filename,
-      description: entry.description,
-      slug: entry.slug,
-    }));
+    const files = readdirSync(itemsDir).filter((f) => f.endsWith('.json')).sort((a, b) => a.localeCompare(b));
+    return files.map((file) => {
+      const raw = JSON.parse(readFileSync(join(itemsDir, file), 'utf-8'));
+      return {
+        id: String(raw.id),
+        Title: raw.Title,
+        Creator: raw.Creator ?? [],
+        Contributor: raw.Contributor ?? [],
+        Institution: raw.Institution ?? [],
+        Source: raw.Source,
+        Rights: raw.Rights,
+        Subject: raw.Subject ?? [],
+        Language: raw.Language ?? [],
+        Country: raw.Country ?? [],
+        Region: raw.Region,
+        Latitude: raw.Latitude,
+        Longitude: raw.Longitude,
+        Date: raw.Date,
+        Coverage: raw.Coverage ?? [],
+        Type: raw.Type,
+        Dimensions: raw.Dimensions,
+        Collection: raw.Collection,
+        filename: raw.filename,
+        description: raw.description,
+        slug: raw.slug,
+      };
+    });
   },
   schema: z.object({
     Title: z.string(),

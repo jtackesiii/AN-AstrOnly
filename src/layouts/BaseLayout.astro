@@ -1,4 +1,5 @@
 ---
+
 import Footer from '../components/Footer.astro';
 import NavBar from '../components/NavBar.astro';
 
@@ -7,6 +8,7 @@ interface Props {
 }
 
 const { title } = Astro.props as Props;
+
 ---
 
 <!doctype html>
@@ -15,6 +17,11 @@ const { title } = Astro.props as Props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    {/* Cache-busted search index URL for client-side fetching */}
+    <script is:inline>
+      window.ASSET_CONFIG = window.ASSET_CONFIG || {};
+      window.ASSET_CONFIG.searchIndexUrl = '/search-index.json?v=' + import.meta.env.SEARCH_INDEX_HASH;
+    </script>
     {/* Design-system tokens from ASIANetwork Design System & Style Card v1.0.0 */}
     <style>
       :root {

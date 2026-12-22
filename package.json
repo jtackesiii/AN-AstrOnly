@@ -7,7 +7,8 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build",
+    "build:search-index": "node scripts/generate-search-index.mjs",
+    "build": "astro check && npm run build:search-index && astro build",
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
