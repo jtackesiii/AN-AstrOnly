@@ -1,4 +1,4 @@
-﻿# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
 
 backend:
   name: github
@@ -9,13 +9,61 @@ output:
   omit_empty_optional_fields: true
 
 collections:
+  - name: primary
+    label: Primary Assets
+    label_singular: Primary Asset
+    folder: data/ideas_project_assets
+    create: true
+    identifier_field: title
+    summary: '{{Title}} ({{id}})'
+    sortable_fields: [Title, id, Type, Country, Date]
+    view_groups:
+      - { label: Country, field: Country, collapsed: true }
+      - { label: Type, field: Type, collapsed: true }
+    fields:
+      - { name: Title, label: Title, widget: string }
+      - { name: id, label: ID, widget: string }
+      - { name: slug, label: Slug, widget: string,
+          pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Lowercase letters, numbers and hyphens only'],
+          hint: 'URL key for /primary/{slug}. Never change after publishing.' }
+      - name: filename
+        label: Images
+        widget: image
+        multiple: true
+        min: 1
+        media_folder: /assets/media
+        public_folder: /assets/media
+        media_libraries:
+          all:
+            slugify_filename: true
+            max_file_size: 5242880
+            transformations:
+              raster_image: { format: webp, quality: 85, width: 2048 }
+      - { name: description, label: Description, widget: text, required: false }
+      - { name: Creator, label: Creator, widget: list }
+      - { name: Contributor, label: Contributor, widget: list }
+      - { name: Institution, label: Institution, widget: list }
+      - { name: Source, label: Source, widget: string, required: false }
+      - { name: Rights, label: Rights, widget: string, required: false }
+      - { name: Subject, label: Subject, widget: list }
+      - { name: Language, label: Language, widget: list }
+      - { name: Country, label: Country, widget: list }
+      - { name: Region, label: Region, widget: string, required: false }
+      - { name: Latitude, label: Latitude, widget: string, required: false }
+      - { name: Longitude, label: Longitude, widget: string, required: false }
+      - { name: Date, label: Date, widget: string, required: false }
+      - { name: Coverage, label: Coverage, widget: list }
+      - { name: Type, label: Type, widget: string, required: false }
+      - { name: Dimensions, label: Dimensions, widget: string, required: false }
+      - { name: Collection, label: Collection, widget: string, required: false }
+
   - name: secondary
     label: Secondary Resource
     label_singular: Secondary Resource
     folder: src/content/secondary
     create: true
     identifier_field: title
-    summary: '{{title}} — {{type}} ({{date}})'
+    summary: '{{title}} � {{type}} ({{date}})'
     sortable_fields: [title, date, type, region]
     view_groups:
       - { label: Type, field: type }
