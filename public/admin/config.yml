@@ -13,8 +13,10 @@ collections:
     label: Primary Assets
     label_singular: Primary Asset
     folder: data/ideas_project_assets
+    media_folder: assets/media
+    public_folder: /assets/media
     create: true
-    identifier_field: title
+    identifier_field: Title
     summary: '{{Title}} ({{id}})'
     sortable_fields: [Title, id, Type, Country, Date]
     view_groups:
@@ -31,7 +33,7 @@ collections:
         widget: image
         multiple: true
         min: 1
-        media_folder: /assets/media
+        media_folder: assets/media
         public_folder: /assets/media
         media_libraries:
           all:
@@ -61,9 +63,11 @@ collections:
     label: Secondary Resource
     label_singular: Secondary Resource
     folder: src/content/secondary
+    media_folder: assets/media
+    public_folder: /assets/media
     create: true
     identifier_field: title
-    summary: '{{title}} — {{type}} ({{date}})'
+    summary: '{{title}} - {{type}} ({{date}})'
     sortable_fields: [title, date, type, region]
     view_groups:
       - { label: Type, field: type }
