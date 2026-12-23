@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import YouTube from '../../components/YouTube.astro';
 
 export async function getStaticPaths() {
   const entries = await getCollection('secondary');
@@ -83,6 +84,9 @@ const metaItems = [
 
       <div class="secondary-layout">
         <article class="secondary-body">
+            {data.youtubeId && (
+              <YouTube videoId={data.youtubeId} title={data.title ?? 'Video'} />
+            )}
           <Content />
         </article>
 

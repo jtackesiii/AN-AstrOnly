@@ -1,0 +1,39 @@
+---
+// Props
+interface Props {
+  /** YouTube video ID (the part after "v=") */
+  videoId: string;
+  /** Optional title attribute for accessibility */
+  title?: string;
+}
+const { videoId, title = 'YouTube video' } = Astro.props;
+---
+
+<div class="youtube-wrapper" aria-label={title}>
+  <iframe
+    src={`https://www.youtube.com/embed/${videoId}?rel=0`}
+    title={title}
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+    allowfullscreen
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+    class="youtube-iframe"
+  />
+</div>
+
+<style>
+  /* 16 : 9 responsive wrapper – change the percentage for other ratios */
+  .youtube-wrapper {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%; /* 9/16 */
+    margin-bottom: 1rem;
+  }
+  .youtube-iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+</style>

@@ -11,6 +11,42 @@ excerpt: >
   Three in-class activities to help students humanize historical figures while considering social context.
 ---
 
+## Rationale
+I designed these assignments partly in response to a curious development in contemporary American
+life: young people are dating less and less. 1 I teach at the Virginia Military Institute, where male
+cadets constitute approximately 85 percent of the student body. On several occasions, cadets in my
+gender and sexuality course have expressed their frustrations with dating. I decided that dating might
+deserve some attention in the curriculum. I did, however, require them to begin in 1920s China. The
+more serious pedagogical purpose of these assignments is to encourage students to think historically
+about something they often take for granted: what makes someone an attractive and desirable
+partner? What made someone desirable in Republican China? Would those same qualities have made
+someone equally desirable during the Cultural Revolution, or might they have landed that person in
+considerable political trouble? What might one proudly advertise in a dating profile, and what might
+one wisely conceal? The familiar format of a dating profile offers a playful entry point into a more
+challenging intellectual exercise. By assuming the identities of individuals of different genders
+across two revolutionary periods, students must reconsider their contemporary assumptions about
+love, attraction, and individual choice and examine how gender, class, family obligations, and
+political ideology shaped even the most intimate aspects of everyday life. The accompanying
+reflections require students to distinguish historical evidence from imaginative reconstruction and to
+defend the historical plausibility of their creative choices. Whether these assignments improve their
+own romantic prospects remains beyond the scope of my assessment.
+
+## Course Context
+
+I use these paired assignments in Sex and Revolution in China, an upper-level history course at the
+Virginia Military Institute that explores the changing meanings of gender, sexuality, marriage, and
+family from late imperial China to the present. The first assignment accompanies our discussion of
+the May Fourth era, when intellectuals and young people challenged established family structures
+and debated free love, individual autonomy, and modern womanhood and masculinity. The second
+accompanies our examination of the Cultural Revolution, when class background, political loyalty,
+and revolutionary ideals profoundly shaped personal relationships. Revisiting the same exercise
+across two historical periods allows students to identify both continuities and changes in the
+relationship between politics and intimacy. I have also used these assignments in a methods-intensive
+history course organized around the theme of gender and sexuality in China. In that setting, my
+primary objective is to teach students how to incorporate historical evidence into their writing,
+recognize when a citation is necessary, and practice proper Chicago-style footnotes and
+bibliographies in a less intimidating format than a traditional research paper.
+
 ## Dating Profile Assignment 1: A Journey to 1920s China
 
 ### Goal

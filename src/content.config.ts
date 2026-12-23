@@ -77,6 +77,7 @@ const secondaryCollection = defineCollection({
     'course-level': z.union([z.string(), z.number()]).optional(),
     tags: z.array(z.string()).default([]),
     excerpt: z.string().optional(),
+    youtubeId: z.string().optional(),
   }),
 });
 
