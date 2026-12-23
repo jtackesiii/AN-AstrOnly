@@ -21,6 +21,8 @@ for (const [path, loader] of Object.entries(imageLoaders)) {
  * Returns `null` if no matching loader is found.
  */
 export async function resolveImage(filename: string): Promise<ImageMetadata | null> {
-  const loader = loaderByFilename.get(filename);
+  // Normalize to bare filename (same logic as map construction)
+  const bareFilename = filename.split('/').pop() ?? filename;
+  const loader = loaderByFilename.get(bareFilename);
   return loader ? await loader() : null;
 }
