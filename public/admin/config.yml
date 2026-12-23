@@ -1,7 +1,9 @@
-# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+﻿# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
 
 backend:
-  name: test
+  name: github
+  repo: jtackesiii/AN-AstrOnly
+  branch: main
 
 output:
   omit_empty_optional_fields: true
@@ -21,11 +23,11 @@ collections:
     fields:
       - { name: title, label: Title, widget: string }
       - { name: date, label: Date, widget: datetime, type: date }
-      - { name: type, label: Type, widget: select, options: [Lesson Plan, Syllabus, Interview] }
-      - { name: contributor, label: Contributor, widget: string }
-      - { name: institution, label: Institution, widget: string }
+      - { name: type, label: Type, widget: select, options: [lesson plan, syllabus, interview] }
+      - { name: contributor, label: Contributor, widget: list }
+      - { name: institution, label: Institution, widget: list }
       - { name: region, label: Region, widget: string }
-      - { name: discipline, label: Discipline, widget: string }
+      - { name: discipline, label: Discipline, widget: list }
       - { name: course-level, label: Course Level, widget: string, required: false }
       - { name: excerpt, label: Excerpt, widget: text, required: false }
       - { name: youtubeId, label: YouTube ID, widget: string, required: false,
