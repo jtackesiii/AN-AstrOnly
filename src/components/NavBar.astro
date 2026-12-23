@@ -8,6 +8,7 @@ interface NavLink {
 }
 
 const links: NavLink[] = [
+  { label: 'ASIANetwork-Home', href: 'https://asianetwork.org' },
   { label: 'Home', href: '/' },
   { label: 'Primary', href: '/primary/' },
   { label: 'Secondary', href: '/secondary/' },
@@ -30,7 +31,7 @@ function ariaCurrentFor(href: string): 'page' | 'true' | undefined {
     <ul class="site-nav-list">
       {
         links.map((link) => {
-          if (link.label === 'Home') {
+          if (link.label === 'ASIANetwork-Home') {
             return (
               <li>
                 <a
