@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+﻿# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
 
 backend:
   name: github
@@ -8,12 +8,15 @@ backend:
 output:
   omit_empty_optional_fields: true
 
+media_folder: /assets/media
+public_folder: /assets/media
+
 collections:
   - name: primary
     label: Primary Assets
     label_singular: Primary Asset
     folder: data/ideas_project_assets
-    media_folder: assets/media
+    media_folder: /assets/media
     public_folder: /assets/media
     create: true
     identifier_field: Title
