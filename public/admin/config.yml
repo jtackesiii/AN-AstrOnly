@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: test
+
+output:
+  omit_empty_optional_fields: true
+
+collections:
+  - name: secondary
+    label: Secondary Resource
+    label_singular: Secondary Resource
+    folder: src/content/secondary
+    create: true
+    identifier_field: title
+    summary: '{{title}} — {{type}} ({{date}})'
+    sortable_fields: [title, date, type, region]
+    view_groups:
+      - { label: Type, field: type }
+      - { label: Region, field: region }
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date, widget: datetime, type: date }
+      - { name: type, label: Type, widget: select, options: [Lesson Plan, Syllabus, Interview] }
+      - { name: contributor, label: Contributor, widget: string }
+      - { name: institution, label: Institution, widget: string }
+      - { name: region, label: Region, widget: string }
+      - { name: discipline, label: Discipline, widget: string }
+      - { name: course-level, label: Course Level, widget: string, required: false }
+      - { name: excerpt, label: Excerpt, widget: text, required: false }
+      - { name: youtubeId, label: YouTube ID, widget: string, required: false,
+          pattern: ['^[A-Za-z0-9_-]{11}$', 'Must be an 11-character YouTube video ID'] }
+      - { name: body, label: Body, widget: markdown }
