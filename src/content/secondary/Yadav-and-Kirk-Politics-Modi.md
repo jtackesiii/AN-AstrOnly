@@ -5,9 +5,8 @@ type: interview
 contributor: [Vikash Yadav, Jason Kirk, Nick Tackes]
 institution: []
 region: South Asia
-discipline: Political Science
+discipline: [Political Science, Economics]
 youtubeId: F1h36wdx6C0?si=NCLliZ1P7ugQbRU7
-tags: []
 excerpt: >
   Yadav and Kirk discuss the process of publishing their book through Lever Press' ASIANetwork series.
 ---

@@ -36,7 +36,9 @@ const metaItems = [
     ? [{ label: 'Institution', value: data.institution.join('; ') }]
     : []),
   { label: 'Region', value: data.region },
-  { label: 'Discipline', value: data.discipline },
+  ...(data.discipline.length > 0
+    ? [{ label: 'Discipline', value: data.discipline.join('; ') }]
+    : []),
   ...(data['course-level'] != null
     ? [{ label: 'Course level', value: String(data['course-level']) }]
     : []),
@@ -71,15 +73,6 @@ const metaItems = [
             if (details) details.setAttribute('open', '');
           }
         </script>
-        {
-          data.tags.length > 0 && (
-            <ul class="secondary-tags" aria-label="Tags">
-              {data.tags.map((tag) => (
-                <li class="tag">{tag}</li>
-              ))}
-            </ul>
-          )
-        }
       </header>
 
       <div class="secondary-layout">
@@ -151,23 +144,7 @@ const metaItems = [
     overflow-wrap: break-word;
   }
 
-  .secondary-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
 
-  .tag {
-    padding: var(--space-xs) var(--space-sm);
-    background: var(--color-bg);
-    border: 1px solid var(--color-secondary);
-    border-radius: var(--radius-pill);
-    font-size: 0.8125rem;
-    color: var(--color-text-muted);
-  }
 
   .secondary-layout {
     display: grid;

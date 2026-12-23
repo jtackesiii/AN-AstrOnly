@@ -5,9 +5,8 @@ type: syllabus
 contributor: [Nick Tackes]
 institution: [Louisiana State University]
 region: South Asia
-discipline: Religious Studies
+discipline: [Religious Studies]
 course-level: 4000
-tags: [religion, authority, pedagogy]
 excerpt: >
   A course exploring the dynamics of authority through case studies of guru figures across religious traditions.
 ---

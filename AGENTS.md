@@ -19,7 +19,7 @@ This file captures repo-specific facts that help an OpenCode session avoid mista
 
 Adding new content:
 - Primary: add entry to `data/ideas_project_assets.json` with `slug` and `filename[0]`.
-- Secondary: add `.md` file in `src/content/secondary/` with frontmatter matching the schema (title, date, type, contributor, institution, region, discipline, 'course-level', tags, excerpt).
+- Secondary: add `.md` file in `src/content/secondary/` with frontmatter matching the schema (title, date, type, contributor, institution, region, discipline, 'course-level', excerpt).
 
 ### Image resolution
 

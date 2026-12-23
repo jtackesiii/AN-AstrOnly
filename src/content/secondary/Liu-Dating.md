@@ -5,8 +5,7 @@ type: lesson plan
 contributor: [Qiong Liu]
 institution: [Virginia Military Institute]
 region: East Asia
-discipline: History
-tags: []
+discipline: [History]
 excerpt: >
   Three in-class activities to help students humanize historical figures while considering social context.
 ---

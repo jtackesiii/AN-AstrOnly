@@ -156,7 +156,7 @@ async function getSecondaryAssetMetadata(): Promise<AssetMetadata[]> {
     Institution: entry.data.institution,
     Country: [] as string[],
     Region: entry.data.region,
-    Subject: [entry.data.discipline, ...entry.data.tags],
+    Subject: [...entry.data.discipline],
     Coverage: [
       entry.data.type,
       ...(entry.data['course-level'] != null

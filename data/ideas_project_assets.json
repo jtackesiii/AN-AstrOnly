@@ -7586,32 +7586,6 @@
     "slug": "ashavri-rag"
   },
   {
-    "Title": "Gujri: Rag",
-    "Creator": [],
-    "Contributor": [
-      "Colby College Museum of Art"
-    ],
-    "Institution": [
-      "Colby College"
-    ],
-    "Source": "",
-    "Rights": "Materials may be used for educational, non-commercial purposes only. Acknowledgment to be given to the ASIANetwork-Luce Asian Art in the Undergraduate Curriculum Project and to the college from whose collection the work comes. The individual college retains copyright to the work.",
-    "Subject": [],
-    "Language": [],
-    "Country": [
-      "India"
-    ],
-    "Region": "South Asia",
-    "Latitude": "",
-    "Longitude": "",
-    "Date": "",
-    "Coverage": [],
-    "Type": "Still Image",
-    "Dimensions": "",
-    "Collection": "ASIANetwork-Luce Asian Art in the Undergraduate Curriculum Project",
-    "slug": "gujri-rag"
-  },
-  {
     "Title": "Rag-Sarang",
     "Creator": [],
     "Contributor": [
@@ -22839,30 +22813,6 @@
     ],
     "description": "The sun sets over Beijing's Western Hills, silhouetting the hills and towers of the Summer Palace.",
     "slug": "western-hills-sunset"
-  },
-  {
-    "Title": "Beijing smog",
-    "Creator": [],
-    "Contributor": [
-      "Williams, John R."
-    ],
-    "Institution": [],
-    "Source": "",
-    "Rights": "This image and its metadata are available for use under the Creative Commons \"Attribution-NonCommercial 2.5\" license. You are free to use this work for any noncommercial purpose, providing you acknowledge both \"IDEAS: Image Database to Enhance Asian Studies,\" and \"John Williams, History Department, Colorado College.\" For more information on this license, please see http://creativecommons.org/licenses/by-nc/2.5/ For uses that fall outside this license, please contact IDEAS.",
-    "Subject": [],
-    "Language": [],
-    "Country": [
-      "China"
-    ],
-    "Region": "East Asia",
-    "Latitude": "",
-    "Longitude": "",
-    "Date": "01/01/1988",
-    "Coverage": [],
-    "Type": "Still Image",
-    "Dimensions": "",
-    "Collection": "Beijing 1988",
-    "slug": "beijing-smog-1"
   },
   {
     "Title": "Beijing from Xiangshan",
@@ -91749,32 +91699,6 @@
     "slug": "kerman-southern-persia-rug-bottom"
   },
   {
-    "Title": "Kerman (Southern Persia) Rug (border narrative detail)",
-    "Creator": [],
-    "Contributor": [],
-    "Institution": [
-      "Luther College"
-    ],
-    "Source": "",
-    "Rights": "Materials may be used for educational, non-commercial purposes only. Acknowledgment to be given to the ASIANetwork-Luce Asian Art in the Undergraduate Curriculum Project and to the college from whose collection the work comes. The individual college retains copyright to the work.",
-    "Subject": [],
-    "Language": [],
-    "Country": [
-      "Iran"
-    ],
-    "Region": "Middle East",
-    "Latitude": "",
-    "Longitude": "",
-    "Date": "",
-    "Coverage": [
-      "20th century"
-    ],
-    "Type": "Still Image",
-    "Dimensions": "",
-    "Collection": "ASIANetwork-Luce Asian Art in the Undergraduate Curriculum Project",
-    "slug": "kerman-southern-persia-rug-border-narrative-detail"
-  },
-  {
     "Title": "Book - Koran manuscript (cover)",
     "Creator": [],
     "Contributor": [],
@@ -92769,32 +92693,6 @@
     ],
     "description": "This rug was donated by Bernhard A. Johnson (1919-1963) perhaps in the 40s, when he purchased it in Baghdad. Collection #: 212.",
     "slug": "kerman-southern-persia-rug-figure-detail"
-  },
-  {
-    "Title": "Kerman (Southern Persia) Rug (baby detail)",
-    "Creator": [],
-    "Contributor": [],
-    "Institution": [
-      "Luther College"
-    ],
-    "Source": "",
-    "Rights": "Materials may be used for educational, non-commercial purposes only. Acknowledgment to be given to the ASIANetwork-Luce Asian Art in the Undergraduate Curriculum Project and to the college from whose collection the work comes. The individual college retains copyright to the work.",
-    "Subject": [],
-    "Language": [],
-    "Country": [
-      "Iran"
-    ],
-    "Region": "Middle East",
-    "Latitude": "",
-    "Longitude": "",
-    "Date": "",
-    "Coverage": [
-      "20th century"
-    ],
-    "Type": "Still Image",
-    "Dimensions": "1038 w x 680 h, 300 ppi",
-    "Collection": "ASIANetwork-Luce Asian Art in the Undergraduate Curriculum Project",
-    "slug": "kerman-southern-persia-rug-baby-detail-1"
   },
   {
     "Title": "Kerman (Southern Persia) Rug (kneeling man detail)",
