@@ -46,8 +46,10 @@ collections:
       - { name: Title, label: Title, widget: string }
       - { name: id, label: ID, widget: number, auto_increment: true }
       - { name: slug, label: Slug, widget: string,
+          compute: '{{fields.title | slugify}}',
+          editable: false,
           pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Lowercase letters, numbers and hyphens only'],
-          hint: 'URL key for /primary/{slug}. Never change after publishing.' }
+          hint: 'Derived from Title (slugified). URL key for /primary/{slug}. Never change after publishing.' }
       - name: filename
         label: Images
         widget: image
