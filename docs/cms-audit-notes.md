@@ -115,7 +115,6 @@ Ran manual checks on `data/ideas_project_assets.json` (3660 entries):
 ### 0.10 Stray files
 - `data/ideas_project_assets.json.bak` (4.96 MB)
 - `data/ideas_project_assets_with_slugs.json` (5.15 MB)
-- `data/ideas_project_assets/847 undefined.json` → **renamed/resolved**: now `undefined.json` with integer id `4592`.
 
 ---
 
