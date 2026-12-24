@@ -1,12 +1,12 @@
 # CMS Preflight Audit Notes — @Plan-A.md
 
-## Phase 0 — Findings
+## Phase 0 — Findings (historical baseline — pre-migration)
 
 ### 0.1 Loader shape (src/content.config.ts)
 - `itemsDir = join(__dirname, '../data/ideas_project_assets')`
 - `readdirSync(itemsDir).filter((f) => f.endsWith('.json'))` → parses each file individually.
 - **Decision: Option B (folder collection)** — the loader reads the *directory* `data/ideas_project_assets/`, not the monolith `data/ideas_project_assets.json`.
-- Note: there is also a stray `undefined.json` in the dir; it will produce an entry with `id: "undefined"`. Flagged below.
+- Note: there is also a stray `undefined.json` in the dir; it will produce an entry with `id: "undefined"`. **Resolved: see Phase 2** — `undefined.json` now holds integer id `4592` and slug `kerman-southern-persia-rug-baby-detail-1`.
 
 ### 0.2 Zod schemas (primary `assets` collection, `defineCollection` in src/content.config.ts)
 
@@ -44,6 +44,8 @@
 - `Subject` is `z.array(...)` (not string).
 - `id` is `z.string()` (not number).
 
+> **Astro constraint (Phase 2):** Astro's `loaderReturnSchema` requires the entry `id` to be a **string**, so the schema kept `id: z.string()` and the loader maps `id: String(raw.id)` at read time. Integer ids live in the JSON data files only; no Zod schema change was required for the CMS except reverting to `z.string()`.
+
 ### 0.3 Secondary (`secondary`) collection — fields & optionality
 
 From `src/content/config.ts`:
@@ -78,6 +80,8 @@ const secondaryCollection = defineCollection({
 ### 0.5 Search index generator (`scripts/generate-search-index.mjs`)
 - Reads `itemsDir = resolve(__dirname, '../data/ideas_project_assets')` via `fs.readdirSync(itemsDir).filter(f.endsWith('.json'))`.
 - Matches the loader source → consistent.
+- Copies `raw.id` directly into the search index (now an integer after migration).
+- Writes `public/search-index-hash.txt` (`Date.now().toString(36)`) — hash changes each build by design.
 
 ### 0.6 Data audit (node scripts/audit-cms-readiness.mjs equivalent)
 
@@ -111,9 +115,54 @@ Ran manual checks on `data/ideas_project_assets.json` (3660 entries):
 ### 0.10 Stray files
 - `data/ideas_project_assets.json.bak` (4.96 MB)
 - `data/ideas_project_assets_with_slugs.json` (5.15 MB)
-- `data/ideas_project_assets/847 undefined.json`
+- `data/ideas_project_assets/847 undefined.json` → **renamed/resolved**: now `undefined.json` with integer id `4592`.
 
 ---
 
-## Commit (Phase 0)
-`docs: CMS preflight audit notes + read-only audit script`
+## Phase 2 — Data migration (completed)
+
+- Ran `scripts/normalize-entry-identity.mjs` (idempotent):
+  - Converted all `"id": "..."` strings to integers across `data/ideas_project_assets/` (e.g. `1000.json` → `"id": 1000`).
+  - Assigned id `4592` (max+1) to `undefined.json`; preserved its slug `kerman-southern-persia-rug-baby-detail-1`; title "Kerman (Southern Persia) Rug (baby detail)".
+  - Generated missing/invalid slugs from titles via `slugify()` (lowercase, non-alphanumeric → `-`).
+  - Re-running the script applies 0 changes (idempotent).
+- Verified `node scripts/check-duplicates.mjs`: **3661 entries, no duplicate ids or slugs**, all ids integers, slugs match `^[a-z0-9]+(?:-[a-z0-9]+)*$`.
+- No test-entry filenames exist in `data/ideas_project_assets/` (no filename contains "test"); no test data committed.
+
+## Phase 3 — CMS integration (`public/admin/config.yml`)
+
+- Collection `slug: '{{fields.id}}'` — matches the `{id}.json` filename convention.
+- `id` field: `widget: number, auto_increment: true` → next integer = highest existing +1 on save.
+- `slug` field: `compute: '{{fields.title | slugify}}'`, `editable: false` → **readonly**, derives from Title via Sveltia's `| slugify` string transformation; hint warns "Never change after publishing."
+- `Latitude`/`Longitude`: `widget: number, value_type: float`.
+- `Date`: `widget: datetime, type: date, format: 'DD/MM/YYYY'`.
+- Filename template: `{{fields.id}}-{{fields.slug}}`; media library slugify + WebP q85 ≤ 2048px.
+- CMS admin shell stays at `public/admin/index.html`; dev uses `/admin/index.html`.
+
+## Phase 4 — Build-time duplicate safety valve
+
+- `scripts/check-duplicates.mjs` validates integer ids, slug pattern, and uniqueness; exits non-zero on any problem.
+- Wired into `package.json`:
+  `"build": "astro check && node scripts/check-duplicates.mjs && npm run build:search-index && astro build"`
+- Search index automation: `npm run build:search-index` runs `scripts/generate-search-index.mjs` (3661 items).
+
+## Build status
+
+`npm run build` is green at every phase boundary:
+- `astro check`: 0 errors
+- `check-duplicates`: passes
+- `build:search-index`: written (3661 items)
+- `astro build`: **3668 pages built, 0 errors**
+
+## Commit history
+- `fc9f511` feat(cms): automated id/slug generation + build-time duplicate check + search index automation (migration + scripts + config)
+- `c612394` feat(cms): Sveltia compute field on slug derives from title via slugify (editable: false)
+- `b70977a` chore: regenerate search index hash from build
+
+## Stray files (still present — intentionally left untouched)
+- `data/ideas_project_assets.json.bak` (4.96 MB)
+- `data/ideas_project_assets_with_slugs.json` (5.15 MB)
+- `data/ideas_project_assets/undefined.json` (now integer id `4592`)
+
+## Commit (this doc update)
+`docs: update CMS audit notes with post-migration status`
