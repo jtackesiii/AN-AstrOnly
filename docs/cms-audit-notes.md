@@ -89,10 +89,10 @@ Ran manual checks on `data/ideas_project_assets.json` (3660 entries):
 - **Latitude / Longitude:** string (not number)
 - **Date values:** ALL conform to `DD/MM/YYYY` (0 outliers)
 - **Duplicate slugs:** none
-- **Missing slug:** 1 entry — id `2181` ("revision needed 2181")
+- **Missing slug:** none
 - **Missing filename[0]:** 0
 - **filename[0] with no matching file in assets/media:** 0
-- **Distinct Type values:** `["Still Image", "Still Image; Text", "Text", "Still Image;", "Pamphlet"]`
+- **Distinct Type values:** `["Still Image", "Text", "Pamphlet"]`
 - **Distinct Region:** 5 values (`South Asia`, `East Asia`, `Southeast Asia`, `Central Asia`, `Middle East`)
 - **Distinct Country:** 25 values
 - **Media files in assets/media:** 3681 (count differs slightly from 3,679 due to subfolders; all filenames exist for the 3660 entries)

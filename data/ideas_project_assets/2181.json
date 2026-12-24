@@ -1,11 +1,14 @@
 {
-  "Title": "revision needed 2181",
+  "Title": "God of Longevity (Ch'ien Lung)",
   "Creator": [],
-  "Contributor": [],
+  "Contributor": ["Trout Gallery"],
   "Institution": [],
   "Source": "",
-  "Rights": "",
-  "Subject": [],
+  "Rights": "Materials may be used for educational, non-commercial purposes only. Acknowledgment to be given to the ASIANetwork-Luce Asian Art in the Undergraduate Curriculum Project and to the college from whose collection the work comes. The individual college retains copyright to the work.",
+  "Subject": [
+    "Arts",
+    "Sculpture"
+  ],
   "Language": [],
   "Country": [
     "China"
@@ -14,14 +17,14 @@
   "Latitude": "",
   "Longitude": "",
   "Date": "",
-  "Coverage": [],
+  "Coverage": ["Qing"],
   "Type": "",
   "Dimensions": "",
   "Collection": "Asian Cultures Collection",
   "id": "2181",
   "filename": [
-    "2181-2181.webp"
+    "2181-god-of-longevity.webp"
   ],
   "description": "Wood with silver inlay.",
-  "slug": ""
+  "slug": "god-of-longevity"
 }

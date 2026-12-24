@@ -449,14 +449,14 @@ const initialAssetsJson = JSON.stringify(assetsJsonData);
 
   function updateFilterUI() {
     let totalSelected = 0;
-    
+
     if (selectedFacets) {
       selectedFacets.forEach((values, facetKey) => {
         totalSelected += values.size;
-        
+
         const chipsRow = root.querySelector(`.facet-chips-row[data-facet="${facetKey}"]`);
         const chipsContainer = chipsRow ? chipsRow.querySelector('.facet-chips') : null;
-        
+
         if (chipsRow && chipsContainer) {
           if (values.size > 0) {
             chipsRow.hidden = false;
@@ -474,7 +474,7 @@ const initialAssetsJson = JSON.stringify(assetsJsonData);
             chipsContainer.innerHTML = '';
           }
         }
-        
+
         const optionList = root.querySelector(`#panel-${facetKey}`);
         if (optionList) {
           optionList.querySelectorAll('.filter-option[data-value]').forEach(option => {
@@ -492,7 +492,7 @@ const initialAssetsJson = JSON.stringify(assetsJsonData);
       masterCount.textContent = totalSelected > 0 ? String(totalSelected) : '';
       masterCount.style.display = totalSelected > 0 ? 'flex' : 'none';
     }
-    
+
     masterTrigger?.classList.toggle('has-active', totalSelected > 0);
   }
 
