@@ -16,6 +16,9 @@ collections:
     label: Primary Assets
     label_singular: Primary Asset
     folder: data/ideas_project_assets
+    format: json
+    extension: json
+    slug: '{{fields.slug}}'
     media_folder: /assets/media
     public_folder: /assets/media
     create: true
@@ -36,7 +39,7 @@ collections:
         widget: image
         multiple: true
         min: 1
-        media_folder: assets/media
+        media_folder: /assets/media
         public_folder: /assets/media
         media_libraries:
           all:
@@ -56,7 +59,7 @@ collections:
       - { name: Region, label: Region, widget: string, required: false }
       - { name: Latitude, label: Latitude, widget: string, required: false }
       - { name: Longitude, label: Longitude, widget: string, required: false }
-      - { name: Date, label: Date, widget: string, required: false }
+      - { name: Date, label: Date (DD/MM/YYYY), widget: string, required: false }
       - { name: Coverage, label: Coverage, widget: list }
       - { name: Type, label: Type, widget: string, required: false }
       - { name: Dimensions, label: Dimensions, widget: string, required: false }
