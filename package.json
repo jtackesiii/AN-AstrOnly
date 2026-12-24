@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "build:search-index": "node scripts/generate-search-index.mjs",
-    "build": "astro check && npm run build:search-index && astro build",
+    "build": "astro check && node scripts/check-duplicates.mjs && npm run build:search-index && astro build",
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
