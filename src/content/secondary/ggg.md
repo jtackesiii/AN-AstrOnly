@@ -1,16 +1,16 @@
 ---
-title: Gurus, Godmen, Godwomen
+title: "Gurus, Godmen, Godwomen"
 date: "2026-12-23"
-type: syllabus
+type: "syllabus"
 contributor:
-  - Nick Tackes
+  - "Nick Tackes"
 institution:
-  - Louisiana State University
-region: South Asia
+  - "Louisiana State University"
+region: "South Asia"
 discipline:
-  - Religious Studies
-course-level: '1000'
-excerpt: A course exploring the dynamics of authority through case studies of guru figures across religious traditions.
+  - "Religious Studies"
+course-level: "4000"
+excerpt: "A course exploring the dynamics of authority through case studies of guru figures across religious traditions."
 ---
 
 ## Rationale

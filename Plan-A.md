@@ -216,7 +216,7 @@ TASKS:
 2. Local CMS session: create a test primary entry and UPLOAD a fresh `.jpg` via the Images field.
 
 VERIFY:
-- File lands in `assets/media/` as `{id}-{slug}.webp` (converted, slugified); the entry's `filename`
+- Primary assets land in `assets/media/primary/` as `{id}-{slug}.webp` (converted, slugified); the entry's `filename`
   value matches the actual saved name (CMS appends `-1` etc. on collisions — the written value is the
   source of truth).
 - Restart dev server → image renders on the detail page and in `AssetCard`/search (Astro `<Image>`
