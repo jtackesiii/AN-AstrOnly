@@ -5,6 +5,7 @@ import { getCollection } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AssetGallery from '../../components/AssetGallery.astro';
+import FavoriteButton from '../../components/FavoriteButton.astro';
 
 export async function getStaticPaths() {
   const entries = await getCollection('assets');
@@ -37,6 +38,7 @@ const validImages = images.filter((img): img is ImageMetadata => img !== null);
       <header class="asset-header">
         <h1>{data.Title}</h1>
         <p class="asset-id">ID: {data.id}</p>
+        <FavoriteButton id={`primary:${data.slug}`} title={data.Title} label="Add to favorites" />
       </header>
 
       {validImages.length === 1 ? (
@@ -73,7 +75,7 @@ const validImages = images.filter((img): img is ImageMetadata => img !== null);
               ))}
           </tbody>
         </table>
-      </section>
+        </section>
 
     </main>
 </BaseLayout>

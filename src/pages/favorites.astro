@@ -1,0 +1,131 @@
+---
+import { getCollection } from 'astro:content';
+import AssetCard from '../components/AssetCard.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const assetEntries = await getCollection('assets');
+const secondaryEntries = await getCollection('secondary');
+
+const assets = assetEntries.map((entry) => ({
+  id: `primary:${entry.data.slug}`,
+  title: entry.data.Title,
+  slug: entry.data.slug,
+  filename: entry.data.filename,
+  basePath: '/primary',
+  badge: entry.data.Type,
+}));
+
+const secondary = secondaryEntries.map((entry) => ({
+  id: `secondary:${entry.id}`,
+  title: entry.data.title,
+  slug: entry.id,
+  filename: undefined,
+  basePath: '/secondary',
+  badge: entry.data.type,
+}));
+
+const allItems = [...assets, ...secondary];
+---
+
+<BaseLayout title="Favorites">
+  <main class="favorites-page">
+    <header class="favorites-header">
+      <h1>Favorites</h1>
+      <p class="favorites-count" id="favorites-count">0 items</p>
+    </header>
+    <section class="favorites-grid" id="favorites-grid">
+      {allItems.map((item) => (
+        <article class="favorite-item" data-favorite-id={item.id}>
+          <AssetCard
+            id={item.slug}
+            title={item.title}
+            filename={item.filename}
+            basePath={item.basePath}
+            badge={item.badge}
+          />
+        </article>
+      ))}
+    </section>
+    <div class="favorites-empty" id="favorites-empty" hidden>
+      <h2>No favorites yet</h2>
+      <p>Favorite an asset or resource to see it here.</p>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .favorites-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--space-lg);
+    font-family: var(--font-body);
+  }
+
+  .favorites-header {
+    margin-bottom: var(--space-xl);
+    text-align: center;
+  }
+
+  .favorites-header h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 1.25rem + 2vw, 2.75rem);
+    margin: 0 0 var(--space-sm);
+    color: var(--color-primary);
+  }
+
+  .favorites-count {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    margin: 0;
+  }
+
+  .favorites-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: var(--space-md);
+  }
+
+  .favorites-empty {
+    text-align: center;
+    padding: var(--space-xl);
+    color: var(--color-text-muted);
+  }
+
+  .favorites-empty h2 {
+    color: var(--color-primary);
+    margin-top: 0;
+  }
+
+  @media (max-width: 640px) {
+    .favorites-grid {
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    }
+  }
+</style>
+
+<script>
+  import { getFavoriteUrls } from '../utils/favorites';
+
+  const favoritedUrls = new Set(getFavoriteUrls());
+  const empty = document.getElementById('favorites-empty');
+  const countEl = document.getElementById('favorites-count');
+
+  const items = document.querySelectorAll('[data-favorite-id]');
+  let shown = 0;
+
+  items.forEach((item) => {
+    const id = item.getAttribute('data-favorite-id');
+    if (id && favoritedUrls.has(id)) {
+      item.style.display = '';
+      shown++;
+    } else {
+      item.style.display = 'none';
+    }
+  });
+
+  countEl.textContent = `${shown} item${shown !== 1 ? 's' : ''}`;
+
+  if (empty) {
+    empty.hidden = shown > 0;
+  }
+</script>

@@ -1,0 +1,132 @@
+---
+interface Props {
+  /** Namespaced item ID, e.g. `primary:my-slug` or `secondary:some-id`. */
+  id: string;
+  /** Human-readable title used for ARIA labels and favorite tracking. */
+  title: string;
+  /** Optional visible label text; defaults to "Favorite". */
+  label?: string;
+}
+
+const { id, title, label = 'Favorite' } = Astro.props as Props;
+---
+
+<button
+  type="button"
+  class="favorite-button"
+  data-favorite-button
+  data-favorite-id={id}
+  data-favorite-title={title}
+  aria-pressed="false"
+  aria-label={`${label} ${title}`}
+  title={label}
+>
+  <span class="favorite-icon" aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+    </svg>
+  </span>
+  <span class="favorite-label">{label}</span>
+</button>
+
+<script>
+  import { isFavorite, toggleFavorite } from '../utils/favorites';
+
+  function initFavoriteButtons() {
+    document.querySelectorAll('[data-favorite-button]').forEach((btn) => {
+      const id = btn.getAttribute('data-favorite-id');
+      const title = btn.getAttribute('data-favorite-title');
+      if (!id || !title) return;
+
+      // Sync initial state from localStorage
+      let favorited = isFavorite(id);
+      btn.setAttribute('aria-pressed', favorited ? 'true' : 'false');
+      btn.classList.toggle('is-favorited', favorited);
+
+      btn.addEventListener('click', (event) => {
+        event.preventDefault();
+        const { added } = toggleFavorite({ url: id, title });
+        const nowFavorited = added;
+        btn.setAttribute('aria-pressed', nowFavorited ? 'true' : 'false');
+        btn.classList.toggle('is-favorited', nowFavorited);
+        btn.dispatchEvent(new CustomEvent('favorite-toggle', {
+          bubbles: true,
+          composed: true,
+          detail: { id, added: nowFavorited },
+        }));
+      });
+    });
+  }
+
+  initFavoriteButtons();
+</script>
+
+<style>
+  .favorite-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.4375rem 1rem;
+    border: 1px solid var(--color-secondary);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: var(--transition-base);
+  }
+
+  .favorite-button:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .favorite-button:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  .favorite-button.is-favorited {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #ffffff;
+  }
+
+  .favorite-button.is-favorited:hover {
+    background: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+  }
+
+  .favorite-icon {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
+
+  .favorite-icon svg {
+    transition: var(--transition-base);
+  }
+
+  .favorite-label {
+    font-feature-settings: 'case' 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .favorite-button,
+    .favorite-icon svg {
+      transition: none;
+    }
+  }
+</style>
