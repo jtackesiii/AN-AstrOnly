@@ -109,8 +109,8 @@ const { title } = Astro.props as Props;
     width: 100%;
     box-sizing: border-box;
   }
-  :global(aside) {
-    font-style: italic;
-    color: var(--color-text-muted);
+  :global(.flex) {
+      display: flex;
+      gap: 1rem;
   }
 </style>

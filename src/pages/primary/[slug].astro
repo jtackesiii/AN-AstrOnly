@@ -36,9 +36,11 @@ const validImages = images.filter((img): img is ImageMetadata => img !== null);
     <main class="asset-detail-page">
 
       <header class="asset-header">
-        <h1>{data.Title}</h1>
+        <div class="flex">
+            <h1>{data.Title}</h1>
+            <FavoriteButton id={`primary:${data.slug}`} title={data.Title} label="" />
+        </div>
         <p class="asset-id">ID: {data.id}</p>
-        <FavoriteButton id={`primary:${data.slug}`} title={data.Title} label="Add to favorites" />
       </header>
 
       {validImages.length === 1 ? (
@@ -93,6 +95,10 @@ const validImages = images.filter((img): img is ImageMetadata => img !== null);
     margin-bottom: var(--space-xl);
     padding-bottom: var(--space-lg);
     border-bottom: 1px solid var(--color-secondary);
+  }
+
+  .flex {
+      justify-content: center;
   }
 
   .asset-header h1 {

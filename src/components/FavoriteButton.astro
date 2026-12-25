@@ -73,17 +73,16 @@ const { id, title, label = 'Favorite' } = Astro.props as Props;
   .favorite-button {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    min-height: 44px;
-    padding: 0.4375rem 1rem;
+    align-self: center;
+    height: min-content;
+    padding: 1rem;
     border: 1px solid var(--color-secondary);
     border-radius: var(--radius-pill);
     background: var(--color-surface);
     color: var(--color-text-primary);
     font-family: var(--font-body);
-    font-size: 0.875rem;
+    font-size: 1rem;
     font-weight: 600;
-    line-height: 1.2;
     cursor: pointer;
     transition: var(--transition-base);
   }

@@ -50,10 +50,13 @@ const metaItems = [
     <main class="secondary-detail-page">
 
       <header class="secondary-header">
-        <h1>{data.title}</h1>
+        <div class="flex">
+          <h1>{data.title}</h1>
+          <FavoriteButton id={`secondary:${entry.id}`} title={data.title} label="" />
+        </div>
         {data.excerpt && <p class="secondary-excerpt">{data.excerpt}</p>}
         <details class="secondary-metadata" id="resource-details">
-          <summary class="secondary-metadata-summary">
+            <summary class="secondary-metadata-summary">
             Resource details<span class="secondary-metadata-chevron" aria-hidden="true"></span>
           </summary>
           <dl class="meta-grid">
@@ -65,7 +68,6 @@ const metaItems = [
             ))}
           </dl>
         </details>
-        <FavoriteButton id={`secondary:${entry.id}`} title={data.title} label="Add to favorites" />
         <script is:inline>
           if (window.matchMedia('(min-width: 1024px)').matches) {
             var details = document.getElementById('resource-details');
