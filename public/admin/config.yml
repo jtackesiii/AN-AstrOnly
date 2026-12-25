@@ -64,11 +64,11 @@ collections:
               raster_image: { format: webp, quality: 85, width: 2048 }
       - { name: description, label: Description, widget: text, required: false }
       - { name: Creator, label: Creator, widget: list, required: false }
-      - { name: Contributor, label: Contributor, widget: list, required: false }
+      - { name: Contributor, label: Contributor, widget: list }
       - { name: Institution, label: Institution, widget: list, required: false }
       - { name: Source, label: Source, widget: string, required: false }
       - { name: Rights, label: Rights, widget: string, required: false }
-      - { name: Subject, label: Subject, widget: list }
+      - { name: Subject, label: Subject, widget: list, required: false }
       - { name: Language, label: Language, widget: list, required: false }
       - { name: Country, label: Country, widget: list, required: false }
       - { name: Region, label: Region, widget: string, required: false }
@@ -76,7 +76,7 @@ collections:
       - { name: Longitude, label: Longitude, widget: number, value_type: float, required: false }
       - { name: Date, label: Date (DD/MM/YYYY), widget: datetime, type: date, format: 'DD/MM/YYYY', required: false }
       - { name: Coverage, label: Coverage, widget: list, required: false }
-      - { name: Type, label: Type, widget: string, required: false }
+      - { name: Type, label: Type, widget: string }
       - { name: Dimensions, label: Dimensions, widget: string, required: false }
       - { name: Collection, label: Collection, widget: string, required: false }
 
