@@ -1,13 +1,15 @@
 ---
-title: Editing Composition with AI
+title: "Editing Composition with AI"
 date: "2026-01-01"
-type: lesson plan
-contributor: [Binnan Gao]
-institution: [Elon University]
-region: East Asia
-discipline: [Language]
-excerpt: >
-  This handout guides an in-class exercise designed to help beginning-level learners of Chinese edit their compositions with the assistance of Deepseek, an AI tool.
+type: "lesson plan"
+contributor:
+  - "Gao, Binnan"
+institution:
+  - "Elon University"
+region: "East Asia"
+discipline:
+  - "Language"
+excerpt: "This handout guides an in-class exercise designed to help beginning-level learners of Chinese edit their compositions with the assistance of Deepseek, an AI tool."
 ---
 
 ## Description

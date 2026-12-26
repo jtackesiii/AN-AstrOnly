@@ -74,7 +74,7 @@ collections:
       - { name: Subject, label: Subject, widget: list, required: false }
       - { name: Language, label: Language, widget: list, required: false }
       - { name: Country, label: Country, widget: select, options: ["Afghanistan","Cambodia","China","India","Indonesia","Iran","Japan","Korea","Mongolia","Myanmar","Nepal","North Korea","Pakistan","Philippines","Saudi Arabia","Singapore","South Korea","Sri Lanka","Sweden","Syria","Taiwan","Thailand","Tibet","United States","Vietnam"], required: false }
-      - { name: Region, label: Region, widget: list, required: false, compute: '{{fields.Country | map: {"Afghanistan":"Central Asia","China":"East Asia","India":"South Asia","Indonesia":"Southeast Asia","Iran":"Central Asia","Japan":"East Asia","Korea":"East Asia","Mongolia":"Central Asia","Myanmar":"Southeast Asia","Nepal":"South Asia","North Korea":"East Asia","Pakistan":"South Asia","Philippines":"Southeast Asia","Saudi Arabia":"Central Asia","Singapore":"Southeast Asia","South Korea":"East Asia","Sri Lanka":"South Asia","Sweden":"North America","Syria":"Central Asia","Taiwan":"East Asia","Thailand":"Southeast Asia","Tibet":"Central Asia","United States":"North America","Vietnam":"Southeast Asia"}' }' }
+      - { name: Region, label: Region, widget: select, options: ["South Asia", "East Asia", "Southeast Asia", "Central Asia", "North America"], required: false }
       - { name: Latitude, label: Latitude, widget: number, value_type: float, required: false }
       - { name: Longitude, label: Longitude, widget: number, value_type: float, required: false }
       - { name: Date, label: Date (DD/MM/YYYY), widget: datetime, type: date, format: 'DD/MM/YYYY', required: false }
@@ -106,6 +106,5 @@ collections:
       - { name: discipline, label: Discipline, widget: list, options: ["Religion", "Economics", "Political Science", "Art History", "History", "Language"] }
       - { name: course-level, label: Course Level, widget: string, required: false }
       - { name: excerpt, label: Excerpt, widget: text, required: false }
-      - { name: youtubeId, label: YouTube ID, widget: string, required: false,
-          pattern: ['^[A-Za-z0-9_-]{11}$', 'Must be an 11-character YouTube video ID'] }
+      - { name: youtubeId, label: YouTube ID, widget: string, required: false, pattern: '^[A-Za-z0-9_-]{11}$' }
       - { name: body, label: Body, widget: markdown }

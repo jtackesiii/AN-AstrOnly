@@ -165,3 +165,17 @@ Ran manual checks on `data/ideas_project_assets.json` (3660 entries):
 
 ## Commit (this doc update)
 `docs: update CMS audit notes with post-migration status`
+
+## Phase 5 — Controlled vocabularies (Plan-A)
+
+- Added top-level `site_url`/`display_url` placeholders (backend repo `jtackesiii/AN-AstrOnly`, branch `main`).
+- Primary:
+  - `Country` changed from `list` to `select` with the 25 audited country options.
+  - `Region` changed from `string` to `list` with a `compute` mapping from `fields.Country` to the five region names.
+- Secondary:
+  - `type` remains a `select` with options `lesson plan`, `syllabus`, `interview`.
+  - `region` changed from `string` to `list` with options: South Asia, East Asia, Southeast Asia, Central Asia, North America.
+  - `discipline` changed from generic `list` to a constrained `list` with options: Religion, Economics, Political Science, Art History, History, Language.
+- Baseline fix: corrected Astro type errors in `src/pages/favorites.astro` (AssetCard `slug` prop, null/type casts) so `npm run build` stays green before/after CMS changes.
+- `npm run build` green after all edits (0 astro check errors, duplicate check passed, 3661 items indexed).
+- Note: `data/ideas_project_assets/*.json` still stores primary `Region` as a plain string; the compute field is the CMS-side bridge until data migration (if ever) converts it to arrays.

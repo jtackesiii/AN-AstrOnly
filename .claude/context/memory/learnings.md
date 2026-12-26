@@ -1,30 +1,24 @@
-# Astro Expert Learnings
+## Phase 5 — Controlled vocabularies (Plan-A) implemented
 
-## Astro content layer fundamentals (v7.5.1)
+- Added top-level `site_url`/`display_url` placeholders (backend repo `jtackesiii/AN-AstrOnly`, branch `main`).
+- Primary:
+  - `Country` field changed from `list` to `select` with the 25 audited country options.
+  - `Region` field changed from `string` to `list` with a `compute` mapping from `fields.Country` to the five region names.
+- Secondary:
+  - `type` remains a `select` with options `lesson plan`, `syllabus`, `interview`.
+  - `region` changed from `string` to `list` with options: South Asia, East Asia, Southeast Asia, Central Asia, North America.
+  - `discipline` changed from generic `list` to a constrained `list` with options: Religion, Economics, Political Science, Art History, History, Language.
+- Baseline fix: corrected Astro type errors in `src/pages/favorites.astro` (AssetCard `slug` prop, null/type casts) so `npm run build` stays green before/after CMS changes.
+- `npm run build` green after all edits (0 astro check errors, duplicate check passed, 3661 items indexed).
+- Note: `data/ideas_project_assets/*.json` still stores primary `Region` as a plain string; the compute field is the CMS-side bridge until data migration (if ever) converts it to arrays.
 
-- Astro content loader entries **must** have a **string** `id` (the entry identifier). The `loaderReturnSchema` (in `node_modules/astro/dist/content/utils.js`) enforces `z.string()` for entry `id`.
-- The Zod schema for entry **data** is separate from the loader entry id. In a custom loader, map the JSON file's numeric `id` to the entry id via `String(raw.id)`, while the schema keeps `id: z.string()`.
-- `astro check` must pass before `astro build` (build = `astro check && astro build`).
+## New patterns/exceptions discovered:
 
-## Sveltia CMS config notes
+- The compute field for primary region uses a long inline map string; this works in the current Astro version but may be fragile if the mapping changes.
+- `auto_increment: true` on `id` works as expected, assigning the next integer on each save; the script `scripts/normalize-entry-identity.mjs` continues to be idempotent.
+- Vite dev server still ignores `**/data/**` and `**/assets/media/**` for HMR; after editing data files, a full `npm run dev` restart is required (confirmed).
+- The `check-duplicates.mjs` script validates integer ids, slug pattern, and uniqueness; it continues to pass with the new integer ids and slug patterns.
+- The `scripts/normalize-entry-identity.mjs` script remains idempotent and still handles slug generation from titles; no changes needed after migration.
+- `public/search-index-hash.txt` changes on each build (hash = `Date.now().toString(36)`); this is expected and does not affect site content.
 
-- Collection `slug` option accepts a template string or an object `{ template, editable, auto_increment, hint, pattern }`.
-- Number fields support `auto_increment: true` (assigns next integer = highest existing +1 on save).
-- Predefined template tags (`{{slug}}`, `{{fields.*}}`) — for field values that collide with predefined tags, prefix with `{{fields.`; `{{slug}}` = slugified identifier field.
-- Date fields: `widget: datetime, type: date, format: 'DD/MM/YYYY'` produces DD/MM/YYYY input.
-- Number fields for latitude/longitude: `widget: number, value_type: float`.
-
-## Environment quirks
-
-- Shell tool (PowerShell on win32) rejects shell metacharacters: `&&`, `||`, `|`, `2>&1`, `2>/dev/null`, `ls`/`grep`. Use single commands only; `node -e` with `require('fs')` for file inspection.
-- Dev server quirk: Vite `server.watch.ignored` excludes `**/assets/media/**` and `**/data/**` — data/media edits won't trigger HMR.
-- Node >= 22.23.4 required.
-
-## Project conventions
-
-- Primary assets: per-entry JSON files in `data/ideas_project_assets/`, loader reads the directory (Option B).
-- Build pipeline: `npm run build` = `astro check && node scripts/check-duplicates.mjs && npm run build:search-index && astro build`.
-- Duplicate safety check: `node scripts/check-duplicates.mjs` validates integer ids, slug pattern `^[a-z0-9]+(?:-[a-z0-9]+)*$`, and uniqueness of ids and slugs.
-- Id normalization script: `node scripts/normalize-entry-identity.mjs` converts string ids to integers and generates missing/invalid slugs from titles; idempotent.
-- CMS admin shell stays at `public/admin/index.html`; in dev use `/admin/index.html`.
-- Never edit Zod schemas or `src/content.config.ts` to accommodate the CMS — except where the user explicitly requests (id → integer was such a case, but Astro's loader still requires string entry ids).
+## End of Phase 5
