@@ -23,7 +23,7 @@ x-media-libraries: &media-libraries
       width: 2048
 
 media_libraries:
-  all: *x-media-libraries
+  all: *media-libraries
 
 collections:
   - name: primary
@@ -82,7 +82,7 @@ collections:
         media_folder: /assets/media/primary
         public_folder: /assets/media/primary
         media_libraries:
-          all: *x-media-libraries
+          all: *media-libraries
       - name: description
         label: Description
         widget: text
@@ -236,7 +236,7 @@ collections:
         widget: list
       - name: region
         label: Region
-        widget: list
+        widget: select
         options:
           - South Asia
           - East Asia
@@ -245,7 +245,7 @@ collections:
           - North America
       - name: discipline
         label: Discipline
-        widget: list
+        widget: select
         options:
           - Religion
           - Economics
