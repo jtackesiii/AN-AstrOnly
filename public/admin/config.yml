@@ -5,6 +5,12 @@ backend:
   branch: main
 site_url: https://YOUR_SITE_URL
 display_url: https://YOUR_SITE_URL
+# Branding
+app_title: ASIANetwork Digital Resource Admin
+logo:
+  src: /favicon.ico
+  show_in_header: true
+# Config
 output:
   omit_empty_optional_fields: true
   yaml:
@@ -75,10 +81,11 @@ collections:
         widget: compute
         value: "{{fields.Title | slugify}}"
       - name: filename
-        label: Images
-        widget: image
+        label: Media
+        widget: file
         multiple: true
         min: 1
+        accept: "image/*,audio/*"
         media_folder: /assets/media/primary
         public_folder: /assets/media/primary
         media_libraries:

@@ -5,10 +5,11 @@ import type { ImageMetadata } from 'astro';
 interface Props {
   title?: string;
   images: ImageMetadata[];
+  audio?: string[];
   id?: string;
 }
 
-const { title = 'Images', images, id } = Astro.props as Props;
+const { title = 'Images', images = [], audio = [], id } = Astro.props as Props;
 const slugifiedTitle = title
   .toLowerCase()
   .replace(/[^a-z0-9]+/g, '-')
@@ -18,7 +19,7 @@ const headingId = `${baseId}-heading`;
 const trackId = `${baseId}-track`;
 ---
 
-{images.length > 0 && (
+{(images.length > 0 || audio.length > 0) && (
   <section
     class="asset-image-carousel"
     aria-labelledby={headingId}
@@ -93,6 +94,11 @@ const trackId = `${baseId}-track`;
               sizes="(max-width: 768px) 100vw; 960px"
             />
           </div>
+        </li>
+      ))}
+      {audio.map((src) => (
+        <li class="carousel-item carousel-item--audio">
+          <audio controls class="asset-audio" preload="metadata" src={src} />
         </li>
       ))}
     </ul>

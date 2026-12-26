@@ -1,7 +1,7 @@
 import { getCollection } from 'astro:content';
 import type { ImageMetadata } from 'astro';
 import placeholderImage from '../assets/secondary-placeholder.svg';
-import { resolveImage } from './image-loaders';
+import { resolveImage, resolveAudio } from './image-loaders';
 
 export interface SearchAsset {
   id: string;
@@ -177,8 +177,19 @@ async function resolveImages(drafts: readonly AssetDraft[]): Promise<SearchAsset
     drafts.map(async (draft): Promise<SearchAsset | null> => {
       if (draft.collection === 'primary') {
         const { filename, ...meta } = draft as PrimaryDraft;
-        const image = await resolveImage(filename[0]);
-        if (!image) return null;
+        // Try each filename in order; use the first resolvable image.
+        let image: ImageMetadata | null = null;
+        for (const f of filename) {
+          image = await resolveImage(f);
+          if (image) break;
+        }
+        if (!image) {
+          // No image found. Keep the entry searchable only if it has a
+          // resolvable audio file; otherwise preserve prior behavior (drop it).
+          const audio = await Promise.all(filename.map((f) => resolveAudio(f)));
+          if (!audio.some(Boolean)) return null;
+          image = placeholderImage;
+        }
         return { ...meta, Image: image, filename };
       }
       return { ...(draft as AssetMetadata), Image: placeholderImage };

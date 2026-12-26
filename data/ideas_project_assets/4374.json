@@ -1,31 +1,19 @@
 {
   "Title": "Bento box (to-go meal) from a Japanese convenience store",
-  "Creator": [],
+  "id": 4374,
+  "slug": "bento-box-to-go-meal-from-a-japanese-convenience-store",
+  "filename": [
+    "4374-bento-box-to-go-meal-from-a-japanese-convenience-s.webp"
+  ],
   "Contributor": [
     "Withee, Sarah"
   ],
-  "Institution": [],
-  "Source": "",
-  "Rights": "",
   "Subject": [
     "Food"
   ],
-  "Language": [],
   "Country": [
     "Japan"
   ],
   "Region": "East Asia",
-  "Latitude": "",
-  "Longitude": "",
-  "Date": "",
-  "Coverage": [],
-  "Type": "",
-  "Dimensions": "",
-  "Collection": "",
-  "id": 4374,
-  "filename": [
-    "4374-bento-box-to-go-meal-from-a-japanese-convenience-s.webp"
-  ],
-  "description": "",
-  "slug": "bento-box-to-go-meal-from-a-japanese-convenience-store"
+  "Type": "Still Image"
 }

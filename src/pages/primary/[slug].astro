@@ -17,7 +17,7 @@ export async function getStaticPaths() {
     }));
 }
 
-import { resolveImage } from '../../lib/image-loaders';
+import { resolveMedia } from '../../lib/image-loaders';
 
 const { entry } = Astro.props as { entry: CollectionEntry<'assets'> };
 
@@ -25,11 +25,20 @@ const data = entry.data;
 
 const filenames = data.filename || [];
 
-const images = await Promise.all(
-  filenames.map((filename) => resolveImage(filename))
-);
+// Resolve each filename: images become ImageMetadata, audio becomes { kind: 'audio', src }
+const assets = await Promise.all(filenames.map((filename) => resolveMedia(filename)));
 
-const validImages = images.filter((img): img is ImageMetadata => img !== null);
+// Separate images and audio
+const validImages: ImageMetadata[] = [];
+const validAudio: string[] = [];
+for (const asset of assets) {
+  if (!asset) continue;
+  if (asset.kind === 'image') {
+    validImages.push(asset.metadata);
+  } else if (asset.kind === 'audio') {
+    validAudio.push(asset.src);
+  }
+}
 ---
 
 <BaseLayout title={`${data.Title} - Asset Detail`}>
@@ -43,19 +52,48 @@ const validImages = images.filter((img): img is ImageMetadata => img !== null);
         <p class="asset-id">ID: {data.id}</p>
       </header>
 
-      {validImages.length === 1 ? (
-        <section class="asset-image-section">
-          <Image
-            src={validImages[0]}
-            alt={`${data.Title}`}
-            loading="lazy"
-            class="asset-fullimage"
-            widths={[800, 1200, 1600]}
-            sizes="(max-width: 768px) 100vw; 800px"
-          />
-        </section>
-      ) : validImages.length > 1 ? (
-        <AssetImageCarousel images={validImages} title={data.Title} />
+      {validImages.length > 0 || validAudio.length > 0 ? (
+        <>
+          {validImages.length === 1 ? (
+            <section class="asset-image-section">
+              <Image
+                src={validImages[0]}
+                alt={`${data.Title}`}
+                loading="lazy"
+                class="asset-fullimage"
+                widths={[800, 1200, 1600]}
+                sizes="(max-width: 768px) 100vw; 800px"
+              />
+            </section>
+          ) : validImages.length > 1 ? (
+            <AssetImageCarousel
+              images={validImages}
+              audio={validAudio}
+              title={data.Title}
+            />
+          ) : null}
+
+          {validImages.length <= 1 && validAudio.length > 0 ? (
+            <section class="asset-audio-section">
+              {validAudio.map((src) => (
+                <audio
+                  controls
+                  class="asset-audio"
+                  src={src}
+                  preload="metadata"
+                />
+              ))}
+            </section>
+          ) : null}
+
+          {validImages.length === 0 && validAudio.length > 0 ? (
+            <section class="asset-image-section">
+              <div class="image-placeholder">
+                <p>Audio only — no images available</p>
+              </div>
+            </section>
+          ) : null}
+        </>
       ) : (
         <section class="asset-image-section">
           <div class="image-placeholder">
