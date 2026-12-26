@@ -8,7 +8,7 @@ display_url: https://YOUR_SITE_URL
 # Branding
 app_title: ASIANetwork Digital Resource Admin
 logo:
-  src: /favicon.ico
+  src: /brand/favicon.png
   show_in_header: true
 # Config
 output:
@@ -17,19 +17,16 @@ output:
     quote: double
 media_folder: /assets/media
 public_folder: /assets/media
-# Define media_libraries as an anchor to avoid duplication
-x-media-libraries: &media-libraries
-  slugify_filename: true
-  max_file_size: 5242880
-  filename_template: "{{fields.id}}-{{fields.slug}}"
-  transformations:
-    raster_image:
-      format: webp
-      quality: 85
-      width: 2048
-
 media_libraries:
-  all: *media-libraries
+  all:
+    slugify_filename: true
+    max_file_size: 5242880
+    filename_template: "{{fields.id}}-{{fields.slug}}"
+    transformations:
+      raster_image:
+        format: webp
+        quality: 85
+        width: 2048
 
 collections:
   - name: primary
@@ -89,7 +86,15 @@ collections:
         media_folder: /assets/media/primary
         public_folder: /assets/media/primary
         media_libraries:
-          all: *media-libraries
+          all:
+            slugify_filename: true
+            max_file_size: 5242880
+            filename_template: "{{fields.id}}-{{fields.slug}}"
+            transformations:
+              raster_image:
+                format: webp
+                quality: 85
+                width: 2048
       - name: description
         label: Description
         widget: text
