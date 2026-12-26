@@ -37,7 +37,8 @@ const allItems = [...assets, ...secondary];
       {allItems.map((item) => (
         <article class="favorite-item" data-favorite-id={item.id}>
           <AssetCard
-            id={item.slug}
+            id={item.id}
+            slug={item.slug}
             title={item.title}
             filename={item.filename}
             basePath={item.basePath}
@@ -110,7 +111,7 @@ const allItems = [...assets, ...secondary];
   const empty = document.getElementById('favorites-empty');
   const countEl = document.getElementById('favorites-count');
 
-  const items = document.querySelectorAll('[data-favorite-id]');
+  const items = document.querySelectorAll<HTMLElement>('[data-favorite-id]');
   let shown = 0;
 
   items.forEach((item) => {
@@ -123,7 +124,9 @@ const allItems = [...assets, ...secondary];
     }
   });
 
-  countEl.textContent = `${shown} item${shown !== 1 ? 's' : ''}`;
+  if (countEl) {
+    countEl.textContent = `${shown} item${shown !== 1 ? 's' : ''}`;
+  }
 
   if (empty) {
     empty.hidden = shown > 0;
